@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afrique Intelligence.CI</title>
+<meta name="claude:search" content="Site web institutionnel bilingue français-anglais d'un cabinet de conseil, communication, médias et formation basé à Abidjan. Le visiteur parcourt les quatre pôles d'activité, la web TV, le média d'information, le catalogue de formations et les offres corporate, puis prépare une demande de devis. Design corporate rouge, noir et blanc avec motifs graphiques africains, slider plein écran et sélecteur FR/EN.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: corporate international premium, assured and calm, African and global.
+   IDEA: the commercial brochure turned into a living portal — red pattern pages, white pages, bold titles.
+   PICTURE: full-bleed slider with the brochure's own photography and cut-outs on the red Africa pattern.
+   COLOUR and TYPE: red #E60000 dominant accent, black #080808 grounds, anthracite #404040 text, white; Montserrat + Inter.
+   LAYOUT: sticky header, hero slider, alternating white / black / red-pattern bands, footer with contacts. */
+:root{color-scheme:light;--red:#E60000;--red2:#b30000;--blk:#080808;--ant:#404040;--bg:#ffffff;--bg2:#f4f4f3;--ink:#0b0b0b;--mut:#4a4a4a;--line:#e4e4e4;--card:#ffffff;--grad:linear-gradient(90deg,#E60000,#ff3b3b)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font:400 clamp(40px,5vw,64px)/.95 'Bebas Neue','Oswald','Arial Narrow',sans-serif;letter-spacing:.5px}h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}.band{padding:clamp(56px,7vw,104px) 0}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}.kick{font:700 14px Montserrat,sans-serif;color:var(--red);margin-bottom:12px;display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:.2s}.btn:hover{background:var(--red2);border-color:var(--red2)}.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn.ghost:hover{background:var(--red);color:#fff;border-color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+html[data-lang=fr] .en,html[data-lang=en] .fr{display:none!important}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+/* ===== motion design ===== */
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:100}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}.w>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform .9s cubic-bezier(.2,.75,.15,1) var(--d,0s)}
+.split.in .w>span,.sl.act .w>span{transform:none}
+html.js .sl .eb,html.js .sl .sub,html.js .sl .cta,html.js .sl .tag{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+html.js .sl.act .eb,html.js .sl.act .tag{opacity:1;transform:none;transition-delay:.1s}html.js .sl.act .sub{opacity:1;transform:none;transition-delay:.55s}html.js .sl.act .cta{opacity:1;transform:none;transition-delay:.75s}
+.sl .bg{animation:kb 16s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+html.js .sl .cut{opacity:0;transform:translateX(60px);transition:opacity 1s .2s,transform 1.2s .2s cubic-bezier(.2,.75,.15,1)}html.js .sl.act .cut{opacity:1;transform:none}
+.sl .cut{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{translate:0 -12px}}
+.btn{position:relative;overflow:hidden;isolation:isolate}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;z-index:-1}.btn:hover::after{transform:translateX(120%)}
+.ph.rv{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}.ph.rv.in{clip-path:inset(-40px)}
+.photo.has img{transform:scale(1.15);transition:transform 1.6s cubic-bezier(.2,.75,.15,1)}.rv.in .photo.has img{transform:none}
+.tilt{transition:transform .25s ease;transform-style:preserve-3d}
+/* section head with 'Tout voir' */
+.sh2{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.all{font:700 14px Montserrat,sans-serif;color:var(--red);text-decoration:none;white-space:nowrap}.all:hover{color:var(--red2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#000;color:#cfcfcf;font-size:13px;display:flex;align-items:center;height:38px;overflow:hidden;border-bottom:1px solid #1c1c1c}.top .fl{flex:none;background:var(--grad);color:#fff;font:800 12px Montserrat,sans-serif;height:100%;display:flex;align-items:center;gap:7px;padding:0 14px;position:relative;z-index:1}.top .fl i{width:7px;height:7px;border-radius:50%;background:#fff;animation:bl 1.2s infinite}.tk{display:flex;gap:48px;white-space:nowrap;animation:tk 45s linear infinite;padding-left:24px}.tk>span{flex:none}.tk span b{color:#fff;margin-right:6px}.top:hover .tk{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}@keyframes bl{50%{opacity:.2}}
+.hd{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:20px;height:76px}.logo{height:46px;width:auto}.logo.c{display:none}
+
+.nav{display:flex;gap:2px;margin-left:auto;align-items:center}.nav a.cur{color:var(--red);border-bottom-color:var(--red)}.nav{gap:6px}.nav a{font:600 15px Montserrat,sans-serif;text-decoration:none;padding:10px 12px;white-space:nowrap;border-bottom:2px solid transparent;color:#e8e8e8}.nav a:hover{color:var(--red)}
+.lang{display:flex;border:1.5px solid #555;border-radius:999px;overflow:hidden;flex:none}.lang button{font:700 13px Montserrat,sans-serif;border:0;background:none;color:#fff;width:44px;height:36px;cursor:pointer}.lang button[aria-pressed=true]{background:var(--red);color:#fff}
+.hd .btn{min-height:42px;padding:0 16px;font-size:13px;flex:none}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer}
+.more{position:relative}.more>button{white-space:nowrap;font:600 14px Montserrat,sans-serif;background:none;border:0;color:#e8e8e8;padding:10px;cursor:pointer}
+.drop{position:absolute;right:0;top:100%;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.15);min-width:230px;padding:8px;display:none}.more.open .drop{display:block}.drop a{display:block;padding:10px 12px;color:var(--ink)}.drop a:hover{color:var(--red)}
+@media(max-width:980px){.nav,.hd .btn.d{display:none}.burger{display:block}.nav.open{display:flex;position:absolute;left:0;right:0;top:76px;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:3px solid var(--red);padding:12px max(4vw,16px) 20px;max-height:calc(100vh - 76px);overflow:auto}.nav.open a{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}.more>button{display:none}.drop{display:block;position:static;border:0;box-shadow:none;padding:0;min-width:0;background:none}.drop a{padding:12px 0}}
+@media(max-width:520px){.logo{height:34px}.top .addr{display:none}}
+</style>
+<div class="top" aria-label="Flash"><span class="fl"><i></i>FLASH</span><div class="tk" id="tk"></div></div>
+<header class="hd"><div class="wrap">
+  <a href="#accueil" aria-label="Afrique Intelligence.CI"><img class="logo c" src="assets/logo.png" alt="Afrique Intelligence.CI" width="900" height="241"><img class="logo w" src="assets/logo-white.png" alt="Afrique Intelligence.CI" width="900" height="241"></a>
+  <nav class="nav" id="nav">
+    <a href="#accueil"><span class="fr">Accueil</span><span class="en">Home</span></a>
+    <a href="#agence"><span class="fr">Agence</span><span class="en">Agency</span></a>
+    <a href="#poles"><span class="fr">Expertises</span><span class="en">Expertise</span></a>
+    <a href="#formation"><span class="fr">Formation</span><span class="en">Training</span></a>
+    <a href="#realisations"><span class="fr">Réalisations</span><span class="en">Projects</span></a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+  <a class="btn d" href="#devis"><span class="fr">Demander un devis</span><span class="en">Request a Quote</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.4"/></svg></button>
+</div></header>
+
+<main id="home">
+<style>
+.hero{position:relative;background:var(--blk);color:#fff}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.slides::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:clamp(560px,82vh,760px);display:flex;align-items:center;overflow:hidden;background:#080808 center/cover}
+.sl.pat{background-image:url(assets/pattern-red.webp)}
+.sl .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.92) 0%,rgba(8,8,8,.7) 45%,rgba(8,8,8,.15) 100%)}
+.sl.pat .sh{background:linear-gradient(90deg,rgba(8,8,8,.85) 0%,rgba(8,8,8,.35) 55%,rgba(8,8,8,0) 100%)}
+.sl .cut{position:absolute;right:max(4vw,16px);bottom:0;height:88%;width:auto;max-width:52%;object-fit:contain;object-position:bottom right;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.sl .cut.tv{height:auto;width:50%;bottom:16%}
+.sl .wrap{position:relative;width:100%;padding-top:30px;padding-bottom:90px}
+.sl .tx{max-width:620px}
+.sl .tag{display:inline-block;font:700 12px Montserrat,sans-serif;background:var(--red);padding:6px 12px;margin-bottom:18px;border-radius:999px}
+.sl h1{font:400 clamp(50px,7.4vw,96px)/.92 'Bebas Neue','Oswald','Arial Narrow',sans-serif;letter-spacing:1px;margin-bottom:20px;text-transform:uppercase}.sl h1 em{font-style:normal;color:#ff2424}.eb{display:flex;align-items:center;gap:10px;font:700 13px Montserrat,sans-serif;color:#ddd;margin-bottom:16px}.eb::before{content:"";width:28px;height:2px;background:var(--red)}
+.sl .sub{font:500 clamp(16px,1.5vw,19px)/1.5 Inter,sans-serif;color:#d0d0d0;margin-bottom:30px;max-width:520px}.sl .sub::after{content:"";display:block;width:44px;height:3px;background:var(--red);margin-top:22px}
+.sl .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hctl{position:absolute;left:0;right:0;bottom:28px}.hctl .wrap{display:flex;align-items:center;gap:14px}.cnt{font:400 22px 'Bebas Neue','Oswald','Arial Narrow',sans-serif;letter-spacing:1px;color:#fff;order:-1}.cnt b{color:var(--red);font-weight:400}.hsoc{position:absolute;right:max(2vw,12px);bottom:180px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:3}.hsoc .sn{width:38px;height:38px;border-color:rgba(255,255,255,.35);background:rgba(8,8,8,.35)}.hsoc span{writing-mode:vertical-rl;font:700 11px Montserrat,sans-serif;letter-spacing:2px;color:#ddd;margin-top:6px;text-transform:uppercase}@media(max-width:760px){.hsoc{display:none}}
+.vd{position:absolute;top:34%!important;right:max(2vw,12px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}.vd i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}.vd i.on{background:var(--red);box-shadow:0 0 0 4px rgba(230,0,0,.25)}
+.dots{display:flex;gap:8px}.dots button{width:34px;height:44px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center}.dots button::after{content:"";height:4px;width:100%;background:rgba(255,255,255,.35)}.dots button[aria-current=true]::after{background:var(--red)}
+.arr{margin-left:auto;display:flex;gap:8px}.arr button{width:48px;height:48px;border:1.5px solid rgba(255,255,255,.6);background:rgba(8,8,8,.3);color:#fff;font-size:20px;cursor:pointer}.arr button:hover{background:var(--red);border-color:var(--red)}
+@media(max-width:760px){.sl{align-items:flex-start;padding-top:44px}.sl .cut{max-width:88%;height:46%;opacity:.95}.sl .cut.tv{width:86%;height:auto;bottom:90px}.sl .sh,.sl.pat .sh{background:linear-gradient(180deg,rgba(8,8,8,.92) 0%,rgba(8,8,8,.6) 55%,rgba(8,8,8,.2) 100%)}.arr{display:none}}
+</style>
+<section class="hero" id="accueil" aria-roledescription="carousel">
+  <div class="slides" id="slides" tabindex="0">
+    <article class="sl"><img class="bg" src="assets/cover.webp" alt=""><div class="sh"></div><div class="wrap"><div class="tx">
+      <span class="eb"><span class="fr">Bienvenue chez Afrique Intelligence.CI</span><span class="en">Welcome to Afrique Intelligence.CI</span></span>
+      <h1 class="fr">L'intelligence au service de <em>votre performance</em></h1><h1 class="en">Intelligence driving <em>your performance</em></h1>
+      <p class="sub fr">Une vision africaine. Une ambition mondiale.</p><p class="sub en">African Vision. Global Ambition.</p>
+      <div class="cta"><a class="btn" href="#poles"><span class="fr">Découvrir nos pôles</span><span class="en">Explore our divisions</span></a><a class="btn ghost" href="#devis"><span class="fr">Demander un devis</span><span class="en">Request a quote</span></a></div></div></div></article>
+    <article class="sl"><img class="bg" src="assets/meeting.webp" alt=""><div class="sh"></div><div class="wrap"><div class="tx">
+      <span class="tag"><span class="fr">Conseil et stratégie</span><span class="en">Consulting &amp; Strategy</span></span>
+      <h1 class="fr">Transformons vos ambitions en <em>stratégies performantes</em></h1><h1 class="en">Turning your ambitions into <em>effective strategies</em></h1>
+      <p class="sub fr">De la réflexion stratégique à la mise en œuvre.</p><p class="sub en">From strategic thinking to implementation.</p>
+      <div class="cta"><a class="btn" href="#expertises"><span class="fr">Nos expertises</span><span class="en">Our expertise</span></a></div></div></div></article>
+    <article class="sl pat"><img class="cut" src="assets/camera.webp" alt="Vidéaste Vision 24 TV en tournage"><div class="sh"></div><div class="wrap"><div class="tx">
+      <span class="tag">VISION 24 TV</span>
+      <h1 class="fr">Une nouvelle dimension à <em>votre visibilité</em></h1><h1 class="en">Taking your visibility <em>to the next level</em></h1>
+      <p class="sub fr">Production audiovisuelle, émissions et live streaming multicaméra.</p><p class="sub en">Audiovisual production, shows and multi-camera live streaming.</p>
+      <div class="cta"><a class="btn" href="#vision24tv"><span class="fr">Découvrir Vision 24 TV</span><span class="en">Discover Vision 24 TV</span></a></div></div></div></article>
+    <article class="sl pat"><img class="cut tv" src="assets/tv.webp" alt="Écran diffusant Vision 24 TV"><div class="sh"></div><div class="wrap"><div class="tx">
+      <span class="tag">VISION 24 INFO</span>
+      <h1 class="fr">Informer, raconter, <em>donner de la visibilité</em></h1><h1 class="en">Informing, storytelling, <em>amplifying visibility</em></h1>
+      <p class="sub fr">Presse numérique, dossiers, reportages et espaces publicitaires.</p><p class="sub en">Digital news, features, reports and advertising space.</p>
+      <div class="cta"><a class="btn" href="#vision24info"><span class="fr">Lire Vision 24 Info</span><span class="en">Read Vision 24 Info</span></a></div></div></div></article>
+    <article class="sl pat"><img class="cut" src="assets/training.webp" alt="Session de formation"><div class="sh"></div><div class="wrap"><div class="tx">
+      <span class="tag">AFRIQUE INTELLIGENCE FORMATION</span>
+      <h1 class="fr">Les compétences de demain, <em>dès aujourd'hui</em></h1><h1 class="en">Tomorrow's skills, <em>today</em></h1>
+      <p class="sub fr">Formations inter et intra-entreprise, ateliers et coaching.</p><p class="sub en">Public and in-house training, workshops and coaching.</p>
+      <div class="cta"><a class="btn" href="#formation"><span class="fr">Voir le catalogue</span><span class="en">See the catalogue</span></a></div></div></div></article>
+  </div>
+  <div class="vd" id="vd" aria-hidden="true"></div><div class="hsoc"><a class="sn" href="https://www.facebook.com/afriqueintelligenceci" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.6V14h2.8v8z"/></svg></a><a class="sn" href="https://www.instagram.com/afriqueintelligenceci/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sn" href="https://www.linkedin.com/company/afrique-intelligence-ci/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><span>Follow us</span></div><div class="hctl"><div class="wrap"><span class="cnt" id="cnt"><b>01</b> / 05</span><div class="dots" id="dots"></div><div class="arr"><button id="prev" aria-label="Précédent / Previous">←</button><button id="next" aria-label="Suivant / Next">→</button></div></div></div>
+</section>
+
+<style>
+.qa{background:#000;border-bottom:1px solid #1c1c1c}.qa .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:18px}
+.qa a{display:flex;align-items:center;gap:14px;text-decoration:none;background:#141414;border:1px solid #242424;border-radius:14px;padding:14px 16px;transition:.2s}.qa a:hover{border-color:var(--red);transform:translateY(-3px)}
+.qa .ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center}.qa b{display:block;font:400 21px/1 'Bebas Neue','Oswald','Arial Narrow',sans-serif;letter-spacing:.5px;color:#fff}.qa small{color:#9a9a9a;font-size:13px}.qa .ar{margin-left:auto;color:var(--red);font-weight:700}
+.sig{background:var(--grad);color:#fff;text-align:center;padding:14px 16px;font:400 clamp(20px,2.4vw,28px)/1 'Bebas Neue','Oswald','Arial Narrow',sans-serif;letter-spacing:1.5px}
+@media(max-width:900px){.qa .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.qa .wrap{grid-template-columns:1fr}}
+</style>
+<div class="qa"><div class="wrap">
+  <a href="#vision24tv"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span><b>Vision 24 TV</b><small class="fr">Web TV · direct</small><small class="en">Web TV · live</small></span><span class="ar">→</span></a>
+  <a href="#vision24info"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg></span><span><b>Vision 24 Info</b><small class="fr">Actualités &amp; dossiers</small><small class="en">News &amp; features</small></span><span class="ar">→</span></a>
+  <a href="#formation"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b class="fr">Formation</b><b class="en">Training</b><small class="fr">11 domaines</small><small class="en">11 fields</small></span><span class="ar">→</span></a>
+  <a href="#devis"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></svg></span><span><b class="fr">Demander un devis</b><b class="en">Request a quote</b><small class="fr">Réponse commerciale</small><small class="en">Sales team</small></span><span class="ar">→</span></a>
+</div></div>
+<style>
+.kin{background:var(--grad);color:#fff;overflow:hidden;padding:18px 0 14px;transform:skewY(-1.5deg);margin:18px 0 -6px;position:relative;z-index:2;box-shadow:0 20px 40px rgba(230,0,0,.25)}
+.kin .r{display:flex;width:max-content;animation:mq 30s linear infinite}.kin .r.b{animation-direction:reverse;animation-duration:38s;margin-top:4px}
+.kin span{font:400 clamp(34px,5vw,64px)/1 'Bebas Neue','Oswald','Arial Narrow',sans-serif;letter-spacing:2px;padding:0 22px;white-space:nowrap}
+.kin .o{color:transparent;-webkit-text-stroke:1.5px #fff}.kin .r.b span{font-size:clamp(20px,2.4vw,30px);opacity:.92}
+.kin i{font-style:normal;color:#080808}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stats{background:var(--bg)}.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-block:clamp(56px,6vw,84px) 10px}
+.stt{border-left:3px solid var(--red);padding:4px 0 4px 20px}.stt b{display:block;font:400 clamp(54px,6vw,84px)/.95 'Bebas Neue','Oswald','Arial Narrow',sans-serif;color:var(--red)}.stt span{font:600 15px Montserrat,sans-serif;color:var(--mut)}
+@media(max-width:800px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="kin" aria-hidden="true"><div class="r" id="k1"></div><div class="r b" id="k2"></div></div>
+<div class="stats"><div class="wrap">
+  <div class="stt rv"><b data-n="4" data-p="2">0</b><span class="fr">pôles d'expertise</span><span class="en">divisions of expertise</span></div>
+  <div class="stt rv"><b data-n="11" data-p="2">0</b><span class="fr">domaines de formation</span><span class="en">training fields</span></div>
+  <div class="stt rv"><b data-n="12" data-p="2">0</b><span class="fr">émissions Vision 24 TV</span><span class="en">Vision 24 TV shows</span></div>
+  <div class="stt rv"><b data-n="2022" data-f="2000">0</b><span class="fr">à l'antenne depuis</span><span class="en">on air since</span></div>
+</div></div>
+
+<style>
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.phw{position:relative}.spin{position:absolute;z-index:3;width:clamp(96px,11vw,140px);top:-34px;left:-34px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.18))}.spin text{font:700 12.5px Montserrat,sans-serif;fill:#080808}.spin text,.spin defs{transform-origin:100px 100px;animation:rot 16s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.ph{position:relative}.ph img{width:100%;aspect-ratio:4/3.2;object-fit:cover}.ph::before{content:"";position:absolute;inset:-14px 14px 14px -14px;background:url(assets/pattern-red.webp) center/cover;z-index:-1}
+.ph .badge{position:absolute;right:-10px;bottom:-22px;background:var(--blk);color:#fff;padding:18px 22px;font:700 15px/1.3 Montserrat,sans-serif;max-width:250px;border-left:4px solid var(--red)}
+.vmv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:64px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.vmv div{background:var(--card);padding:30px}.vmv h3{margin-bottom:10px}.vmv p{color:var(--mut);margin:0}
+.vals{display:flex;flex-wrap:wrap;gap:8px}.vals span{font:600 13px Montserrat,sans-serif;border:1.5px solid var(--red);color:var(--red);padding:5px 10px}
+@media(max-width:860px){.about,.vmv{grid-template-columns:1fr}.phw{margin:0 14px 30px}.spin{left:-10px;top:-26px}}
+</style>
+<section class="band" id="apropos-home"><div class="wrap">
+  <div class="about">
+    <div class="ph rv"><img src="assets/team.webp" alt="L'équipe Afrique Intelligence.CI"><div class="badge"><span class="fr">Une équipe jeune au service de votre performance</span><span class="en">A young team driving your performance</span></div></div>
+    <div class="rv">
+      <span class="kick"><span class="fr">L'agence</span><span class="en">The agency</span></span>
+      <h2 class="fr">Une vision africaine, une ambition internationale.</h2><h2 class="en">African vision, global ambition.</h2>
+      <p class="lead fr" style="margin-top:20px">AFRIQUE INTELLIGENCE.CI est une structure de conseil, de communication, de médias et de formation basée à Abidjan, en Côte d'Ivoire. Grâce à nos quatre pôles complémentaires, nous proposons des solutions intégrées de performance, de visibilité et de développement des compétences.</p>
+      <p class="lead en" style="margin-top:20px">AFRIQUE INTELLIGENCE.CI is a consulting, communications, media and professional training company based in Abidjan, Côte d'Ivoire. Through our four complementary divisions, we deliver integrated solutions for performance, visibility and skills development.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="#agence"><span class="fr">Découvrir l'agence →</span><span class="en">Discover the agency →</span></a><a class="btn ghost" href="#dg" style="color:var(--ink)"><span class="fr">Le mot du DG</span><span class="en">CEO message</span></a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.dark{background:var(--blk) url(assets/pattern-red.webp) center/cover;color:#fff;position:relative}.dark::before{content:"";position:absolute;inset:0;background:rgba(8,8,8,.86)}.dark>*{position:relative}
+.dark .lead{color:#c9c9c9}
+.poles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.pole{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;transition:.25s}.pole:hover{background:var(--red);border-color:var(--red);transform:translateY(-6px)}
+.pole .n{font:800 46px Montserrat,sans-serif;color:var(--red);line-height:1;margin-bottom:18px}.pole:hover .n{color:#fff}
+.pole h3{font-size:19px;margin-bottom:4px}.pole em{display:block;font-size:14px;color:#bdbdbd;margin-bottom:16px}.pole:hover em{color:#fff}
+.pole p{font-size:15px;color:#ddd;flex:1}.pole a{font:700 14px Montserrat,sans-serif;text-decoration:none;margin-top:8px}
+@media(max-width:1000px){.poles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.poles{grid-template-columns:1fr}}
+</style>
+<section class="band dark" id="poles"><div class="wrap">
+  <span class="kick"><span class="fr">Nos pôles</span><span class="en">Our divisions</span></span>
+  <h2 class="fr">Quatre pôles complémentaires, un même écosystème.</h2><h2 class="en">Four complementary divisions, one ecosystem.</h2>
+  <p class="lead fr" style="margin-top:16px">Des expertises coordonnées au service de vos projets.</p><p class="lead en" style="margin-top:16px">Coordinated expertise serving your projects.</p>
+  <div class="poles">
+    <div class="pole rv"><div class="n">01</div><h3>AFRIQUE INTELLIGENCE.CI</h3><em>Consulting &amp; Communications</em><p class="fr">Conseil et stratégie, audit, communication institutionnelle, marketing digital, e-réputation, relations publiques et presse, communication de crise, événementielle et changement social et comportemental.</p><p class="en">Strategy consulting, audits, corporate communications, digital marketing, e-reputation, public and press relations, crisis and event communications, and social and behaviour change communication.</p><a href="#expertises"><span class="fr">En savoir plus →</span><span class="en">Learn more →</span></a></div>
+    <div class="pole rv"><div class="n">02</div><h3>VISION 24 TV</h3><em>Audiovisual Production &amp; Media Visibility</em><p class="fr">Web TV, émissions, reportages, documentaires, films institutionnels, photographie, motion design, voix off, location de studio, régie vidéo et live streaming multicaméra.</p><p class="en">Web TV, shows, reports, documentaries, corporate films, photography, motion design, voice-over, studio hire, video control room and multi-camera live streaming.</p><a href="#vision24tv"><span class="fr">En savoir plus →</span><span class="en">Learn more →</span></a></div>
+    <div class="pole rv"><div class="n">03</div><h3>VISION 24 INFO</h3><em>News &amp; Digital Media</em><p class="fr">Presse numérique, articles, interviews, dossiers thématiques, reportages, publireportages, espaces publicitaires, couverture médiatique et valorisation numérique.</p><p class="en">Digital press, articles, interviews, thematic features, reports, advertorials, advertising space, media coverage and digital promotion.</p><a href="#vision24info"><span class="fr">En savoir plus →</span><span class="en">Learn more →</span></a></div>
+    <div class="pole rv"><div class="n">04</div><h3>AFRIQUE INTELLIGENCE FORMATION</h3><em>Professional Training &amp; Skills Development</em><p class="fr">Formation professionnelle, management, leadership, entrepreneuriat, intelligence artificielle, transformation digitale, coaching et accompagnement des organisations.</p><p class="en">Professional training, management, leadership, entrepreneurship, artificial intelligence, digital transformation, coaching and organisational support.</p><a href="#formation"><span class="fr">En savoir plus →</span><span class="en">Learn more →</span></a></div>
+  </div>
+</div></section>
+
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.exp .pic{position:sticky;top:110px;background:url(assets/pattern-red.webp) center/cover;border-radius:18px;aspect-ratio:1/1.05;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.exp .pic img{height:94%;width:auto;object-fit:contain}
+.xl{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}.xl li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}.xl li::before{content:"";width:10px;height:10px;background:var(--red);margin-top:7px;transform:rotate(45deg)}.xl b{font-family:Montserrat,sans-serif}.xl span{color:var(--mut)}
+@media(max-width:860px){.exp{grid-template-columns:1fr}.exp .pic{position:static;aspect-ratio:4/3}}
+</style>
+<section class="band" id="expertises"><div class="wrap exp">
+  <div class="pic rv"><img src="assets/handshake.webp" alt="Poignée de main d'affaires"></div>
+  <div>
+    <span class="kick"><span class="fr">Nos expertises · Pôle 01</span><span class="en">Our expertise · Division 01</span></span>
+    <h2 class="fr">Conseil et communication, de la stratégie à l'action.</h2><h2 class="en">Consulting and communications, from strategy to action.</h2>
+    <p class="lead fr" style="margin-top:16px">Ce pôle accompagne les organisations dans la définition, la structuration et le déploiement de leur communication : réflexion stratégique, conception des outils ou coordination opérationnelle.</p><p class="lead en" style="margin-top:16px">This division helps organisations define, structure and roll out their communications: strategic thinking, tool design or operational coordination.</p>
+    <ul class="xl" id="xl"></ul>
+  </div>
+</div></section>
+
+
+<style>
+.tv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.live{border-radius:18px;position:relative;aspect-ratio:16/9;background:#000;border:1px solid rgba(255,255,255,.15);overflow:hidden}.live img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.live .on{position:absolute;top:14px;left:14px;background:var(--red);font:800 12px Montserrat,sans-serif;padding:5px 10px;display:flex;gap:7px;align-items:center}.live .on i{width:8px;height:8px;border-radius:50%;background:#fff;animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.2}}
+.live .pl{position:absolute;inset:0;display:grid;place-items:center}.live .pl span{width:78px;height:78px;border-radius:50%;background:rgba(230,0,0,.92);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(230,0,0,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.chips span{font:600 14px Montserrat,sans-serif;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:7px 12px}
+.chips.t span{border-color:var(--red)}
+.em{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 0 8px;scrollbar-width:thin}.em article{flex:0 0 clamp(220px,24vw,270px);scroll-snap-align:start;background:#121212;border:1px solid #262626;border-radius:16px;overflow:hidden;transition:.2s}.em article:hover{border-color:var(--red);transform:translateY(-4px)}.em .th{aspect-ratio:16/10;background:url(assets/pattern-red.webp) center/cover;position:relative;display:flex;align-items:flex-end;padding:12px}.em .th::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75))}.em .th b{position:relative;font:400 26px/1 'Bebas Neue','Oswald','Arial Narrow',sans-serif;letter-spacing:.5px}.em .th i{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(230,0,0,.9);display:grid;place-items:center}.em .tx2{padding:12px 14px 16px}.em small{color:var(--red);font:700 12px Montserrat,sans-serif}.em p{margin:4px 0 0;color:#aaa;font-size:14px}.eb2{width:44px;height:44px;border-radius:50%;border:1.5px solid #444;background:none;color:#fff;font-size:18px;cursor:pointer}.eb2:hover{background:var(--red);border-color:var(--red)}
+.rub{border-radius:16px;overflow:hidden;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:56px;background:rgba(255,255,255,.12)}
+.rub div{background:#0c0c0c;padding:24px}.rub b{font:700 16px Montserrat,sans-serif;display:block;margin-bottom:6px}.rub p{color:#aaa;font-size:14px;margin:0}
+.svc{columns:2;column-gap:28px;margin-top:40px;font-size:15px;color:#cfcfcf}.svc h4{font-size:14px;color:var(--red);margin:0 0 8px;break-after:avoid}.svc ul{margin:0 0 22px;padding:0 0 0 18px;break-inside:avoid}
+@media(max-width:900px){.tv{grid-template-columns:1fr}.rub{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.rub{grid-template-columns:1fr}.svc{columns:1}}
+</style>
+<section class="band dark" id="vision24tv" style="background-color:#0b0b0b"><div class="wrap">
+  <div class="tv">
+    <div class="rv">
+      <span class="kick">VISION 24 TV · <span class="fr">Pôle 02</span><span class="en">Division 02</span></span>
+      <h2 class="fr">Une véritable plateforme de télévision numérique.</h2><h2 class="en">A true digital television platform.</h2>
+      <p class="lead fr" style="margin-top:16px">Créée en 2021 et diffusée depuis septembre 2022, Vision 24 TV est une web TV généraliste consacrée à l'actualité, à la culture, au sport, aux initiatives économiques et sociales ainsi qu'à la découverte touristique et à la valorisation des territoires ivoiriens.</p>
+      <p class="lead en" style="margin-top:16px">Founded in 2021 and on air since September 2022, Vision 24 TV is a general-interest web TV covering news, culture, sport, economic and social initiatives, tourism and the promotion of Ivorian regions and heritage.</p>
+      <h4 style="margin-top:24px"><span class="fr">Programmes</span><span class="en">Shows</span></h4>
+      <div class="chips"><span>Tête-à-tête</span><span>Regard sportif</span><span>Stars Time</span><span>Flash Info</span><span>Journal télévisé</span><span>Vision féminine</span><span>Top Santé</span><span>Micro-trottoir</span></div>
+      <h4 style="margin-top:18px"><span class="fr">Tourisme &amp; territoires</span><span class="en">Tourism &amp; regions</span></h4>
+      <div class="chips t"><span>Budget Agni</span><span>Côte d'Ivoire, tu connais ?</span><span>À la loupe</span><span>Weekend vibes</span></div>
+    </div>
+    <div class="rv">
+      <div class="live"><img src="assets/tv.webp" alt="Aperçu d'un programme Vision 24 TV" style="object-fit:contain;background:#111"><div class="on"><i></i>LIVE</div><div class="pl"><span><svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></div></div>
+      <p style="font-size:13px;color:#999;margin-top:10px" class="fr">Emplacement du lecteur de diffusion en direct — le flux sera connecté lors du développement.</p><p style="font-size:13px;color:#999;margin-top:10px" class="en">Live player placeholder — the stream will be connected during development.</p>
+    </div>
+  </div>
+  <div class="sh2" style="margin-top:64px"><h2 class="fr">Nos émissions</h2><h2 class="en">Our shows</h2><span class="all" style="display:flex;gap:8px"><button class="eb2" id="ep" aria-label="Précédent">←</button><button class="eb2" id="en2" aria-label="Suivant">→</button></span></div>
+  <div class="em" id="em"></div>
+  <div class="rub rv" id="rub"></div>
+  <div class="svc" id="svc"></div>
+  <a class="btn" href="#devis" style="margin-top:12px"><span class="fr">Demander une prestation audiovisuelle</span><span class="en">Request an audiovisual service</span></a>
+</div></section>
+
+<style>
+.news{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:36px}
+.nw{border-radius:16px;position:relative;min-height:210px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--blk) url(assets/pattern-red.webp) center/cover;overflow:hidden}
+.nw::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.2),rgba(8,8,8,.88))}.nw>*{position:relative}
+.nw.big{grid-row:span 2;min-height:440px}.nw.big::before{background:linear-gradient(180deg,rgba(8,8,8,.05),rgba(8,8,8,.9))}
+.nw .k{font:800 12px Montserrat,sans-serif;background:var(--red);align-self:flex-start;padding:4px 8px;margin-bottom:10px}.nw h3{font-size:20px}.nw.big h3{font-size:clamp(24px,2.6vw,32px)}
+.nw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-0}
+.navn{display:flex;gap:4px;flex-wrap:wrap;border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:8px 0;margin-top:26px}.navn span{font:700 13px Montserrat,sans-serif;padding:6px 10px}.navn span{border-radius:999px}.navn span:first-child{background:var(--red);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.tags span{font-size:14px;padding:6px 12px;background:var(--bg2);border:1px solid var(--line)}
+.vis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}.vis div{border-top:3px solid var(--red);padding-top:16px}.vis p{color:var(--mut);font-size:15px;margin:6px 0 0}
+@media(max-width:900px){.news{grid-template-columns:1fr 1fr}.nw.big{grid-column:span 2;grid-row:auto;min-height:320px}.vis{grid-template-columns:1fr}}@media(max-width:560px){.news{grid-template-columns:1fr}.nw.big{grid-column:auto}}
+</style>
+<section class="band" id="vision24info"><div class="wrap" id="actualites">
+  <span class="kick">VISION 24 INFO · <span class="fr">Actualités</span><span class="en">News &amp; Insights</span></span>
+  <div class="sh2"><h2 class="fr">Le webzine Vision 24 Info</h2><h2 class="en">The Vision 24 Info webzine</h2><a class="all" href="#vision24info"><span class="fr">Tous les articles →</span><span class="en">All articles →</span></a></div>
+  <p class="lead fr" style="margin-top:16px">Actualité, dossiers thématiques, reportages et articles consacrés à la vie institutionnelle, économique, sociale, culturelle et touristique — avec des espaces publicitaires et une identification claire des contenus sponsorisés.</p>
+  <p class="lead en" style="margin-top:16px">News, thematic features, reports and articles on institutional, economic, social, cultural and tourism life — with advertising space and clear labelling of sponsored content.</p>
+  <div class="navn"><span>À LA UNE</span><span>AFRIQUE</span><span>MONDE</span><span>ÉCONOMIE</span><span>POLITIQUE</span><span>SPORT</span></div>
+  <div class="news">
+    <div class="nw big"><img src="assets/cover.webp" alt=""><span class="k">INTERNATIONAL</span><h3 class="fr">Diplomatie et coopération internationale</h3><h3 class="en">Diplomacy and international cooperation</h3></div>
+    <div class="nw"><img src="assets/meeting.webp" alt=""><span class="k"><span class="fr">ÉCONOMIE</span><span class="en">ECONOMY</span></span><h3 class="fr">Économie et développement</h3><h3 class="en">Economy and development</h3></div>
+    <div class="nw"><span class="k">INNOVATION</span><h3 class="fr">Technologie et transformation digitale</h3><h3 class="en">Technology and digital transformation</h3></div>
+    <div class="nw"><span class="k">SPORT</span><h3 class="fr">Actualité sportive</h3><h3 class="en">Sports news</h3></div>
+    <div class="nw"><img src="assets/tv.webp" alt="" style="object-fit:contain;background:#111"><span class="k"><span class="fr">TOURISME</span><span class="en">TOURISM</span></span><h3 class="fr">À la découverte de l'Afrique</h3><h3 class="en">Discovering Africa</h3></div>
+  </div>
+  <p style="font-size:13px;color:var(--mut);margin-top:10px" class="fr">Exemple de présentation éditoriale : rubriques illustratives, et non des articles publiés.</p><p style="font-size:13px;color:var(--mut);margin-top:10px" class="en">Sample editorial layout: illustrative sections, not published articles.</p>
+  <div class="tags fr"><span>Côte d'Ivoire</span><span>Afrique</span><span>International</span><span>Politique</span><span>Économie</span><span>Diplomatie</span><span>Société</span><span>Culture</span><span>Sport</span><span>Santé</span><span>Tourisme</span><span>Technologie</span><span>Interviews</span><span>Grands dossiers</span></div>
+  <div class="tags en"><span>Côte d'Ivoire</span><span>Africa</span><span>International</span><span>Politics</span><span>Economy</span><span>Diplomacy</span><span>Society</span><span>Culture</span><span>Sport</span><span>Health</span><span>Tourism</span><span>Technology</span><span>Interviews</span><span>In-depth features</span></div>
+  <div class="vis">
+    <div><h3 class="fr">Espaces de visibilité</h3><h3 class="en">Display placements</h3><p>Méga banner, pavé article, bannière spécifique, Top Event, mini pavé.</p></div>
+    <div><h3 class="fr">Visibilité dans les contenus</h3><h3 class="en">In-content visibility</h3><p class="fr">Filigrane photo ou vidéo, mention au générique, spot publicitaire, insertion et placement de produit.</p><p class="en">Photo or video watermark, credits mention, ad spot, product insertion and placement.</p></div>
+    <div><h3 class="fr">Couverture événementielle</h3><h3 class="en">Event coverage</h3><p class="fr">Avant : annonce et préparation. Pendant : reportage, photo, multicaméra, live. Après : album, aftermovie, publication.</p><p class="en">Before: announcement and preparation. During: reporting, photo, multi-camera, live. After: album, aftermovie, publication.</p></div>
+  </div>
+</div></section>
+
+<style>
+.form{background:var(--bg2)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:start}
+.cat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat li{border-radius:12px;background:var(--card);border:1px solid var(--line);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font:600 15px/1.35 Montserrat,sans-serif;transition:.2s}.cat li:hover{border-color:var(--red)}
+.cat li i{font-style:normal;color:var(--red);font-weight:800;flex:none;width:24px}
+.fmt{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.fmt span{background:var(--blk);color:#fff;font:600 13px Montserrat,sans-serif;padding:7px 12px}
+.fimg{border-radius:18px;overflow:hidden;margin-top:26px;background:#f3f3f3;display:flex;justify-content:center;padding-top:20px;border:1px solid var(--line)}.fimg img{max-height:300px;width:auto}
+.ped{padding-left:20px;color:var(--mut)}.ped li{margin-bottom:6px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}}@media(max-width:520px){.cat{grid-template-columns:1fr}}
+</style>
+<section class="band form" id="formation"><div class="wrap fgrid">
+  <div class="rv">
+    <span class="kick">AFRIQUE INTELLIGENCE FORMATION · <span class="fr">Pôle 04</span><span class="en">Division 04</span></span>
+    <h2 class="fr">Développons aujourd'hui les compétences de demain.</h2><h2 class="en">Developing tomorrow's skills today.</h2>
+    <p class="lead fr" style="margin-top:16px">Des formations professionnelles pour entreprises, institutions, administrations, associations, organisations professionnelles et particuliers, adaptées aux besoins identifiés et aux profils des participants.</p>
+    <p class="lead en" style="margin-top:16px">Professional training for companies, institutions, public bodies, associations, professional organisations and individuals, tailored to identified needs and participant profiles.</p>
+    <div class="fmt fr"><span>Inter-entreprises</span><span>Intra-entreprise</span><span>Atelier pratique</span><span>Formation sur mesure</span><span>Accompagnement / coaching</span></div>
+    <div class="fmt en"><span>Public sessions</span><span>In-house</span><span>Hands-on workshop</span><span>Tailor-made</span><span>Coaching</span></div>
+    <h3 class="fr">Démarche pédagogique</h3><h3 class="en">Teaching approach</h3>
+    <ul class="ped fr"><li>Analyse du besoin et objectifs pédagogiques</li><li>Programme et sélection des intervenants</li><li>Supports, exercices et études de cas</li><li>Animation alternant apports, échanges et mises en situation</li><li>Évaluation des acquis et de la satisfaction</li><li>Remise des documents et attestations prévus</li></ul>
+    <ul class="ped en"><li>Needs analysis and learning objectives</li><li>Programme design and trainer selection</li><li>Materials, exercises and case studies</li><li>Sessions mixing input, discussion and role-play</li><li>Assessment of learning and satisfaction</li><li>Delivery of agreed documents and certificates</li></ul>
+    <div class="fimg"><img src="assets/training.webp" alt="Formateur et participants"></div>
+  </div>
+  <div class="rv">
+    <h3 style="margin-bottom:18px"><span class="fr">Catalogue des formations</span><span class="en">Training catalogue</span></h3>
+    <ul class="cat" id="cat"></ul>
+    <p style="font-size:14px;color:var(--mut);margin-top:18px" class="fr">Calendrier des sessions, inscriptions en ligne, profils des formateurs et espace apprenant : prévus dans la plateforme de formation.</p>
+    <p style="font-size:14px;color:var(--mut);margin-top:18px" class="en">Session calendar, online registration, trainer profiles and learner area: planned in the training platform.</p>
+    <a class="btn" href="#devis"><span class="fr">Demander une formation en entreprise</span><span class="en">Request in-house training</span></a>
+  </div>
+</div></section>
+
+<style>
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.of{border:1px solid var(--line);border-radius:18px;padding:30px 24px;display:flex;flex-direction:column;background:var(--card);position:relative}
+.of.hi{background:linear-gradient(160deg,#2a0000,#0b0b0b 70%);color:#fff;border-color:var(--red)}.of.hi::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red);font:800 13px Montserrat,sans-serif;color:var(--red)}
+.of h3{font-size:22px;font-weight:800}.of em{display:block;font-size:14px;color:var(--red);margin:6px 0 16px;font-style:normal;font-weight:600}
+.of p{flex:1;color:var(--mut)}.of.hi p{color:#c9c9c9}.of .pr{font:700 15px Montserrat,sans-serif;border-top:1px solid var(--line);padding-top:16px;margin:0 0 16px}.of.hi .pr{border-color:#333}
+.of .btn{justify-content:center}
+.oth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:48px}.oth ul{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.oth li{border:1px solid var(--line);padding:7px 12px;font-size:14px}
+@media(max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.offers,.oth{grid-template-columns:1fr}}
+</style>
+<section class="band" id="offres"><div class="wrap">
+  <span class="kick"><span class="fr">Offres Corporate</span><span class="en">Corporate Solutions</span></span>
+  <h2 class="fr">Des offres intégrées pour une présence régulière.</h2><h2 class="en">Integrated packages for a consistent presence.</h2>
+  <p class="lead fr" style="margin-top:16px">Les offres Corporate regroupent plusieurs prestations dans un dispositif coordonné, selon un périmètre et un calendrier convenus.</p><p class="lead en" style="margin-top:16px">Corporate packages bring several services together in one coordinated plan, with an agreed scope and schedule.</p>
+  <div class="offers" id="offers"></div>
+  <div class="oth">
+    <div><h3 class="fr">Autres offres</h3><h3 class="en">Other packages</h3><ul><li>Corporate Media &amp; Visibilité</li><li>Événement Essentiel</li><li>Événement Business</li><li>Événement Premium</li><li><span class="fr">Partenariat média annuel</span><span class="en">Annual media partnership</span></li><li><span class="fr">Partenariat Corporate stratégique</span><span class="en">Strategic corporate partnership</span></li></ul></div>
+    <div><h3 class="fr">Options complémentaires</h3><h3 class="en">Add-ons</h3><ul class="fr"><li>Campagne publicitaire digitale</li><li>Film corporate</li><li>Documentaire institutionnel</li><li>Conférence de presse</li><li>Émission spéciale</li><li>Live streaming multicaméra</li><li>Couverture événementielle premium</li><li>Catalogue corporate</li><li>Site corporate</li><li>Formation en entreprise</li></ul><ul class="en"><li>Digital ad campaign</li><li>Corporate film</li><li>Institutional documentary</li><li>Press conference</li><li>Special TV show</li><li>Multi-camera live streaming</li><li>Premium event coverage</li><li>Corporate catalogue</li><li>Corporate website</li><li>In-house training</li></ul></div>
+  </div>
+  <p style="font-size:13px;color:var(--mut);margin-top:26px" class="fr">Prix indicatifs exprimés en FCFA ; régime fiscal (HT/TTC) précisé sur chaque devis.</p><p style="font-size:13px;color:var(--mut);margin-top:26px" class="en">Indicative prices in FCFA; tax status (excl./incl. VAT) stated on each quote.</p>
+</div></section>
+
+<style>
+.real{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:22px;padding:6px 2px 18px}.car::-webkit-scrollbar{display:none}.car .rc{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;transition:transform .35s,box-shadow .35s}.car .rc:hover{transform:translateY(-8px);box-shadow:0 24px 40px rgba(0,0,0,.12)}.car .rc .im img{transition:transform .6s}.car .rc:hover .im img{transform:scale(1.07)}
+.cctl{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.eb3{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:.2s}.eb3:hover{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:900px){.car .rc{flex-basis:calc((100% - 18px)/2)}}@media(max-width:560px){.car .rc{flex-basis:86%}}
+.rc{background:var(--card);border:1px solid var(--line);overflow:hidden;border-radius:18px}.rc .im{aspect-ratio:16/10;background:var(--blk) url(assets/pattern-red.webp) center/cover;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.rc .im img{max-height:100%;width:auto}.rc .im img.f{width:100%;height:100%;object-fit:cover}
+.rc div.t{padding:20px 22px}.rc small{font:700 12px Montserrat,sans-serif;color:var(--red)}.rc h3{font-size:18px;margin:6px 0 8px}.rc p{color:var(--mut);font-size:15px;margin:0}
+@media(max-width:900px){.real{grid-template-columns:1fr 1fr}}@media(max-width:560px){.real{grid-template-columns:1fr}}
+</style>
+<section class="band meth" id="realisations"><div class="wrap">
+  <span class="kick"><span class="fr">Nos réalisations</span><span class="en">Our projects</span></span>
+  <div class="sh2"><h2 class="fr">Ce que nous produisons</h2><h2 class="en">What we deliver</h2><a class="all" href="#devis"><span class="fr">Lancer un projet →</span><span class="en">Start a project →</span></a></div>
+  <div class="cctl"><button class="eb3" id="rp" aria-label="Précédent / Previous">←</button><button class="eb3" id="rn" aria-label="Suivant / Next">→</button></div>
+  <div class="real car" id="car">
+    <div class="rc"><div class="im"><img src="assets/camera.webp" alt=""></div><div class="t"><small>VISION 24 TV</small><h3 class="fr">Web TV diffusée depuis 2022</h3><h3 class="en">Web TV on air since 2022</h3><p class="fr">Émissions, journal télévisé et programmes de valorisation touristique et territoriale.</p><p class="en">Shows, news bulletins and programmes promoting tourism and regions.</p></div></div>
+    <div class="rc"><div class="im"><img class="f" src="assets/meeting.webp" alt=""></div><div class="t"><small><span class="fr">CONSEIL</span><span class="en">CONSULTING</span></small><h3 class="fr">Stratégies et plans de communication</h3><h3 class="en">Communication strategies and plans</h3><p class="fr">Diagnostic, positionnement, plan de communication et accompagnement opérationnel.</p><p class="en">Diagnosis, positioning, communication plans and operational support.</p></div></div>
+    <div class="rc"><div class="im"><img src="assets/runner.webp" alt=""></div><div class="t"><small><span class="fr">ÉVÉNEMENTIEL</span><span class="en">EVENTS</span></small><h3 class="fr">Couverture avant, pendant, après</h3><h3 class="en">Coverage before, during, after</h3><p class="fr">Reportage, captation multicaméra, live streaming, aftermovie et diffusion.</p><p class="en">Reporting, multi-camera capture, live streaming, aftermovies and distribution.</p></div></div>
+    <div class="rc"><div class="im" style="background:#f1f1f1"><img src="assets/training.webp" alt=""></div><div class="t"><small><span class="fr">FORMATION</span><span class="en">TRAINING</span></small><h3 class="fr">Sessions inter et intra-entreprise</h3><h3 class="en">Public and in-house sessions</h3><p class="fr">Ateliers pratiques, parcours sur mesure et coaching des équipes.</p><p class="en">Hands-on workshops, tailored programmes and team coaching.</p></div></div>
+    <div class="rc"><div class="im"><img src="assets/tv.webp" alt="" style="width:92%;max-height:none;margin-bottom:8%"></div><div class="t"><small>VISION 24 INFO</small><h3 class="fr">Publireportages et dossiers</h3><h3 class="en">Advertorials and features</h3><p class="fr">Articles, interviews et espaces de visibilité numérique.</p><p class="en">Articles, interviews and digital visibility placements.</p></div></div>
+    <div class="rc"><div class="im"><img src="assets/handshake.webp" alt=""></div><div class="t"><small><span class="fr">PARTENARIATS</span><span class="en">PARTNERSHIPS</span></small><h3 class="fr">Partenariats média et corporate</h3><h3 class="en">Media and corporate partnerships</h3><p class="fr">Sponsoring d'émissions et présence annuelle coordonnée.</p><p class="en">Show sponsorship and a coordinated year-round presence.</p></div></div>
+  </div>
+  <p style="font-size:13px;color:var(--mut);margin-top:14px" class="fr">Le portfolio détaillé (clients, projets, visuels) sera alimenté depuis le tableau de bord d'administration.</p><p style="font-size:13px;color:var(--mut);margin-top:14px" class="en">The detailed portfolio (clients, projects, visuals) will be fed from the admin dashboard.</p>
+</div></section>
+
+
+<style>
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pb{border-radius:22px;padding:clamp(28px,4vw,48px);color:#fff;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.pb.r{background:var(--grad)}.pb.k{background:#1a1a1a}
+.pb img{position:absolute;right:0;bottom:0;height:62%;width:auto;max-width:42%;object-fit:contain;object-position:bottom right;opacity:.95;pointer-events:none}.pb>div{position:relative;max-width:56%}
+.pb h3{font-size:clamp(22px,2.4vw,30px);font-weight:800;margin-bottom:10px}.pb p{opacity:.92}
+.pb .btn{background:#fff;color:var(--blk);border-color:#fff;position:relative;align-self:flex-start}.pb .btn:hover{background:var(--blk);color:#fff;border-color:var(--blk)}.pb.k .btn:hover{background:var(--red);border-color:var(--red)}
+@media(max-width:1000px){.pc{grid-template-columns:1fr}.pb>div{max-width:60%}}@media(max-width:480px){.pb img{opacity:.25}.pb>div{max-width:100%}}
+</style>
+<style>
+.lg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
+.lg div{aspect-ratio:3/2;border:2px dashed #cfcfcf;border-radius:14px;background:#fafafa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#9a9a9a;font:600 12px Montserrat,sans-serif;text-align:center;padding:8px;transition:.2s}
+.lg div:hover{border-color:var(--red);color:var(--red)}.lg svg{width:30px;height:30px;opacity:.6}
+.lgm{overflow:hidden;margin-top:22px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.lgt{display:flex;gap:14px;width:max-content;animation:mq 40s linear infinite}.lgm:hover .lgt{animation-play-state:paused}.lgt>div{width:190px;aspect-ratio:3/2;border:2px dashed #cfcfcf;border-radius:14px;background:#fafafa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#9a9a9a;font:600 12px Montserrat,sans-serif}.lgt svg{width:30px;height:30px;opacity:.6}
+.pcg h3{display:flex;align-items:center;gap:10px;margin-top:44px}.pcg h3::before{content:"";width:28px;height:3px;background:var(--red)}
+@media(max-width:900px){.lg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="references"><div class="wrap pcg">
+  <span class="kick"><span class="fr">Ils nous font confiance</span><span class="en">They trust us</span></span>
+  <div class="sh2"><h2 class="fr">Nos partenaires et clients</h2><h2 class="en">Our partners and clients</h2><a class="all" href="#partenariats"><span class="fr">Devenir partenaire →</span><span class="en">Become a partner →</span></a></div>
+  <h3><span class="fr">Nos partenaires</span><span class="en">Our partners</span></h3>
+  <div class="lg" id="lgp"></div>
+  <h3><span class="fr">Nos clients</span><span class="en">Our clients</span></h3>
+  <div class="lgm"><div class="lgt" id="lgc"></div></div>
+  <p class="onote fr">Emplacements réservés aux logos (format PNG transparent conseillé).</p><p class="onote en">Reserved spaces for logos (transparent PNG recommended).</p>
+</div></section>
+
+<section class="band meth" id="partenariats"><div class="wrap">
+  <div class="pc">
+    <div class="pb r rv"><img src="assets/gift.webp" alt="" style="right:20px;bottom:20px;height:auto;width:34%;max-width:220px"><div><span class="kick" style="color:#fff"><span class="fr">Partenariats</span><span class="en">Partnerships</span></span><h3 class="fr">Annonceurs, sponsors et partenaires institutionnels</h3><h3 class="en">Advertisers, sponsors and institutional partners</h3><p class="fr">Sponsoring d'émissions, campagnes média, partenariats média mensuels ou annuels et partenariats corporate stratégiques.</p><p class="en">Show sponsorship, media campaigns, monthly or annual media partnerships and strategic corporate partnerships.</p></div><a class="btn" href="#devis"><span class="fr">Devenir partenaire</span><span class="en">Become a partner</span></a></div>
+    <div class="pb k rv" id="carrieres"><img src="assets/runner.webp" alt=""><div><span class="kick"><span class="fr">Carrières</span><span class="en">Careers</span></span><h3 class="fr">Rejoignez une équipe jeune et ambitieuse</h3><h3 class="en">Join a young, ambitious team</h3><p class="fr">Journalisme, production audiovisuelle, communication, digital, commercial, formation : envoyez votre candidature spontanée.</p><p class="en">Journalism, video production, communications, digital, sales, training: send us your application.</p></div><a class="btn" href="mailto:contact@afriqueintelligence.org?subject=Candidature%20spontan%C3%A9e"><span class="fr">Candidature spontanée</span><span class="en">Apply now</span></a></div>
+  </div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px)}
+.ci{list-style:none;padding:0;margin:28px 0 0}.ci li{padding:16px 0;border-bottom:1px solid var(--line)}.ci b{display:block;font:700 13px Montserrat,sans-serif;color:var(--red);margin-bottom:4px}.ci a{text-decoration:none;display:block;white-space:nowrap}.ci a:hover{color:var(--red)}.csoc{margin-top:8px}.csoc .sn{border-color:var(--line);color:var(--ink);display:grid}.csoc .sn:hover{color:#fff}
+.qf{background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.07);border-radius:22px;color:var(--ink);padding:clamp(24px,3.5vw,44px)}
+.qf h3{font-size:24px;font-weight:800;margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font:600 13px Montserrat,sans-serif;margin-bottom:14px;color:#404040}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid #d9d9d9;border-radius:10px;background:#fff;color:#0b0b0b;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(230,0,0,.15)}textarea{min-height:120px;resize:vertical}
+.out{display:none;margin-top:16px;background:#f4f4f3;border-radius:10px;border-left:4px solid var(--red);padding:16px;font-size:15px}.out.on{display:block}.out pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:10px 0;max-height:220px;overflow:auto}
+.out .acts{display:flex;gap:10px;flex-wrap:wrap}.out .btn{min-height:42px;font-size:13px}.out .btn.ghost{color:var(--ink)}.out .btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+<section class="band meth" id="contact"><div class="wrap ct">
+  <div>
+    <span class="kick">Contact</span>
+    <h2 class="fr">Construisons ensemble une communication utile et performante.</h2><h2 class="en">Let's build useful, high-performing communications together.</h2>
+    <ul class="ci">
+      <li><b><span class="fr">Siège social</span><span class="en">Head office</span></b>II Plateaux Vallons, Cocody, Abidjan – Côte d'Ivoire</li>
+      <li><b><span class="fr">Téléphones</span><span class="en">Phone</span></b><a href="tel:+2250501067676">+225 05 01 06 76 76</a><a href="tel:+2250711802756">+225 07 11 80 27 56</a><a href="tel:+2252722264914">+225 27 22 26 49 14</a></li>
+      <li><b>E-mail</b><a href="mailto:commercial@afriqueintelligence.org">commercial@afriqueintelligence.org</a><a href="mailto:contact@afriqueintelligence.org">contact@afriqueintelligence.org</a></li>
+      <li><b>Web</b><a href="https://www.afriqueintelligence.org">www.afriqueintelligence.org</a></li>
+      <li><b><span class="fr">Réseaux sociaux</span><span class="en">Social media</span></b><div class="soc csoc"><a class="sn" href="https://www.facebook.com/afriqueintelligenceci" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.6V14h2.8v8z"/></svg></a><a class="sn" href="https://www.instagram.com/afriqueintelligenceci/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sn" href="https://www.linkedin.com/company/afrique-intelligence-ci/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a></div></li>
+    </ul>
+  </div>
+  <form class="qf" id="devis" novalidate>
+    <h3><span class="fr">Demander un devis</span><span class="en">Request a quote</span></h3>
+    <div class="row"><label><span class="fr">Nom complet *</span><span class="en">Full name *</span><input id="f-nom" required autocomplete="name"></label><label><span class="fr">Organisation</span><span class="en">Organisation</span><input id="f-org" autocomplete="organization"></label></div>
+    <div class="row"><label>E-mail *<input id="f-mail" type="email" required autocomplete="email"></label><label><span class="fr">Téléphone</span><span class="en">Phone</span><input id="f-tel" type="tel" autocomplete="tel"></label></div>
+    <label><span class="fr">Pôle concerné</span><span class="en">Division</span><select id="f-pole"><option>Conseil &amp; Communication</option><option>Vision 24 TV</option><option>Vision 24 Info</option><option>Afrique Intelligence Formation</option><option>Offre Corporate / Corporate package</option><option>Partenariat / Partnership</option></select></label>
+    <label><span class="fr">Votre besoin *</span><span class="en">Your request *</span><textarea id="f-msg" required></textarea></label>
+    <button class="btn" type="submit"><span class="fr">Préparer ma demande</span><span class="en">Prepare my request</span></button>
+    <div class="out" id="out" role="status"></div>
+  </form>
+</div></section>
+
+</main>
+<main id="agence" hidden>
+<style>
+.phero{position:relative;background:#0b0b0b url(assets/pattern-red.webp) center/cover;color:#fff;overflow:hidden}.phero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.92),rgba(8,8,8,.55))}
+.phero .wrap{position:relative;padding-block:clamp(70px,9vw,130px) clamp(50px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+.crumb{font:600 13px Montserrat,sans-serif;color:#bbb;margin-bottom:18px}.crumb a{color:#fff;text-decoration:none}.crumb a:hover{color:var(--red)}
+.phero h1{font:400 clamp(64px,10vw,140px)/.88 'Bebas Neue','Oswald','Arial Narrow',sans-serif;letter-spacing:1px;margin:0 0 16px}.phero h1 em{font-style:normal;color:#ff2424}
+.phero p{font-size:18px;color:#d6d6d6;max-width:52ch;margin:0}
+.anc{display:flex;flex-direction:column;gap:8px}.anc a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;padding:14px 18px;border:1px solid rgba(255,255,255,.18);border-radius:12px;font:600 15px Montserrat,sans-serif;background:rgba(255,255,255,.04);transition:.2s}.anc a:hover{background:var(--red);border-color:var(--red)}.anc a::after{content:"↓";color:var(--red)}.anc a:hover::after{color:#fff}
+.cta2{background:var(--grad);color:#fff;text-align:center}.cta2 h2{color:#fff}.cta2 p{opacity:.92;margin:14px auto 26px;max-width:56ch}.cta2 .btn{background:#fff;color:#080808;border-color:#fff}.cta2 .btn.ghost{background:transparent;color:#fff}
+@media(max-width:860px){.phero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="phero"><div class="wrap">
+  <div>
+    <div class="crumb"><a href="#accueil"><span class="fr">Accueil</span><span class="en">Home</span></a> / <span class="fr">Agence</span><span class="en">Agency</span></div>
+    <h1 class="fr">L'<em>agence</em></h1><h1 class="en">The <em>agency</em></h1>
+    <p class="fr">Qui nous sommes, ce qui nous guide, comment nous travaillons et les femmes et les hommes qui portent Afrique Intelligence.CI.</p>
+    <p class="en">Who we are, what drives us, how we work and the people behind Afrique Intelligence.CI.</p>
+  </div>
+  <nav class="anc" aria-label="Sommaire">
+    <a href="#apropos"><span class="fr">Qui sommes-nous</span><span class="en">Who we are</span></a>
+    <a href="#valeurs"><span class="fr">Vision, mission et valeurs</span><span class="en">Vision, mission and values</span></a>
+    <a href="#dg"><span class="fr">Le mot du Directeur Général</span><span class="en">Message from the CEO</span></a>
+    <a href="#organigramme"><span class="fr">Organigramme</span><span class="en">Organisation chart</span></a>
+    <a href="#famille"><span class="fr">Notre équipe</span><span class="en">Our team</span></a>
+    <a href="#methodologie"><span class="fr">Notre méthodologie</span><span class="en">Our methodology</span></a>
+  </nav>
+</div></section>
+<style>
+.amap{position:relative;border-radius:26px;background:radial-gradient(120% 90% at 20% 40%,#2a0606 0%,#0b0b0b 60%);overflow:hidden;padding:26px 20px 56px;box-shadow:0 30px 60px rgba(0,0,0,.25);color:#fff}
+.amap::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.amh{position:relative;display:flex;flex-direction:column;gap:2px;margin-left:6px}.amh b{font:400 clamp(30px,3.4vw,42px)/1 'Bebas Neue','Oswald','Arial Narrow',sans-serif;letter-spacing:1px}.amh span{font:600 13px Montserrat,sans-serif;color:#ff5a5a}
+#amsvg{position:relative;width:100%;height:auto;display:block;margin-top:6px}
+#amdots circle{fill:#E60000;opacity:0;transition:opacity .6s ease var(--d,0s)}.amap.in #amdots circle{opacity:.85}.amap.in #amdots circle.b{opacity:.4}
+#amdots circle.tw{animation:tw 3.2s ease-in-out infinite var(--t,0s)}@keyframes tw{0%,100%{fill:#E60000}50%{fill:#fff}}
+.amarc{fill:none;stroke:#fff;stroke-width:1.4;stroke-dasharray:4 7;opacity:.55;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}
+.amscan{animation:scan 5s linear infinite}@keyframes scan{from{transform:translateY(0)}to{transform:translateY(600px)}}
+.amglow{animation:glow 3s ease-in-out infinite;transform-origin:97px 218px}@keyframes glow{50%{opacity:.5;transform:scale(1.15)}}
+.city{fill:#fff}.ring{fill:none;stroke:#fff;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}.hub .ring{stroke:#ff3b3b;stroke-width:2.2}@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(3.2);opacity:0}}
+.clab{font:700 13px Montserrat,sans-serif;fill:#fff;paint-order:stroke;stroke:#0b0b0b;stroke-width:4px}.hub .clab{font-size:16px;fill:#fff}
+.pk{fill:#fff;filter:drop-shadow(0 0 4px #ff3b3b)}
+.chip{position:absolute;font:700 11px Montserrat,sans-serif;letter-spacing:1px;color:#fff;background:rgba(230,0,0,.18);border:1px solid rgba(255,80,80,.6);backdrop-filter:blur(4px);padding:6px 10px;border-radius:999px;animation:fl 5s ease-in-out infinite}
+.c1{top:18%;right:6%}.c2{top:36%;right:2%;animation-delay:-1s}.c3{bottom:30%;left:4%;animation-delay:-2s}.c4{top:46%;right:3%;animation-delay:-3s}.c5{bottom:7%;right:5%;animation-delay:-1.5s}.c6{bottom:12%;left:20%;animation-delay:-2.5s}
+.amf{position:absolute;left:24px;bottom:18px;display:flex;align-items:center;gap:8px;font:600 13px Montserrat,sans-serif;color:#ddd}.amf i{width:10px;height:10px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 4px rgba(255,59,59,.3);animation:bl 1.2s infinite}
+@media(max-width:560px){.chip{font-size:10px;padding:4px 8px}.c4{display:none}}
+</style>
+<section class="band" id="apropos"><div class="wrap">
+  <div class="about">
+    <div class="amap rv" id="amap" aria-label="Carte de l'Afrique digitale">
+      <div class="amh"><b class="fr">Afrique digitale</b><b class="en">Digital Africa</b><span class="fr">Connecter l'Afrique au monde</span><span class="en">Connecting Africa to the world</span></div>
+      <svg viewBox="-30 -20 560 530" id="amsvg"><defs><radialGradient id="amg"><stop offset="0" stop-color="#E60000" stop-opacity=".55"/><stop offset="1" stop-color="#E60000" stop-opacity="0"/></radialGradient><linearGradient id="ams" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff3b3b" stop-opacity="0"/><stop offset=".5" stop-color="#ff3b3b" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></linearGradient></defs>
+        <circle cx="97" cy="218" r="150" fill="url(#amg)" class="amglow"/><g id="amdots"></g><g id="amarcs"></g><g id="amcities"></g><rect class="amscan" x="-30" y="-60" width="560" height="70" fill="url(#ams)"/></svg>
+      <span class="chip c1">DIGITAL</span><span class="chip c2">IA</span><span class="chip c3">DATA</span><span class="chip c4">WEB TV</span><span class="chip c5">STREAMING</span><span class="chip c6">E-RÉPUTATION</span>
+      <div class="amf"><i></i><span class="fr">Hub : Abidjan, Côte d'Ivoire</span><span class="en">Hub: Abidjan, Côte d'Ivoire</span></div>
+    </div>
+    <div class="rv">
+      <span class="kick"><span class="fr">À propos de nous</span><span class="en">About us</span></span>
+      <h2 class="fr">Une vision africaine, une ambition internationale.</h2><h2 class="en">African vision, global ambition.</h2>
+      <div style="height:22px"></div>
+      <div class="fr"><p class="lead">AFRIQUE INTELLIGENCE.CI est une structure de conseil, de communication, de médias et de formation basée à Abidjan, en Côte d'Ivoire.</p><p>Nous accompagnons les entreprises, les institutions publiques et privées, les collectivités, les organisations professionnelles et les porteurs de projets dans la définition et la mise en œuvre de leurs stratégies de développement et de communication.</p><p>Grâce à nos quatre pôles complémentaires, nous proposons des solutions intégrées, adaptées aux enjeux de performance, de visibilité, de transformation et de développement des compétences.</p></div>
+      <div class="en"><p class="lead">AFRIQUE INTELLIGENCE.CI is a consulting, communications, media and professional training company based in Abidjan, Côte d'Ivoire.</p><p>We support businesses, public and private institutions, local authorities, professional organisations and project leaders in developing and implementing their communication and growth strategies.</p><p>Through our four complementary business divisions, we provide integrated solutions tailored to performance, visibility, transformation and skills development.</p></div>
+    </div>
+  </div>
+  <div class="vmv rv" id="valeurs">
+    <div><h3 class="fr">Notre vision</h3><h3 class="en">Our vision</h3><p class="fr">Devenir un acteur africain de référence à dimension internationale dans les domaines du conseil stratégique, de la communication, des médias et de la formation professionnelle.</p><p class="en">To become a leading African company with an international reach in strategic consulting, communications, media and professional training.</p></div>
+    <div><h3 class="fr">Notre mission</h3><h3 class="en">Our mission</h3><p class="fr">Accompagner les organisations dans la transformation de leurs ambitions en actions concrètes et en résultats durables.</p><p class="en">To help organisations turn their ambitions into meaningful actions and sustainable results.</p></div>
+    <div><h3 class="fr" style="margin-bottom:14px">Nos valeurs</h3><h3 class="en" style="margin-bottom:14px">Our values</h3><div class="vals fr"><span>Excellence</span><span>Innovation</span><span>Intégrité</span><span>Professionnalisme</span><span>Engagement</span><span>Performance</span></div><div class="vals en"><span>Excellence</span><span>Innovation</span><span>Integrity</span><span>Professionalism</span><span>Commitment</span><span>Performance</span></div></div>
+  </div>
+<style>
+.dgb{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:80px;padding-top:64px;border-top:1px solid var(--line)}
+.photo{border-radius:22px;aspect-ratio:4/5;background:#f1f1f1;border:2px dashed #c9c9c9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#8a8a8a;font:600 14px Montserrat,sans-serif;text-align:center;padding:20px;position:relative;overflow:hidden}
+.photo svg{width:46%;height:auto;opacity:.5}.photo.has{border:0;padding:0;background:#eee;box-shadow:18px 18px 0 var(--red)}.photo.has img{width:100%;height:100%;object-fit:cover}
+.dgn{margin-top:36px}.dgn b{display:block;font:800 22px Montserrat,sans-serif}.dgn span{color:var(--red);font:700 14px Montserrat,sans-serif}
+blockquote{margin:28px 0 0;font:600 clamp(19px,2vw,26px)/1.45 Montserrat,sans-serif;position:relative;padding-top:56px}blockquote::before{content:"“";position:absolute;top:-24px;left:-4px;font:800 120px/1 Montserrat,sans-serif;color:var(--red)}
+blockquote p{margin-bottom:18px}blockquote p.s{font-size:.72em;font-weight:500;color:var(--mut)}
+.org{margin-top:80px;padding-top:64px;border-top:1px solid var(--line);text-align:center}
+.org .lead{margin:14px auto 40px}
+.lv{display:flex;justify-content:center}.vl{width:2px;height:34px;background:var(--red);margin:0 auto}
+.oc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 12px 18px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.05);transition:.2s}.oc:hover{border-color:var(--red);transform:translateY(-3px)}
+.lv .oc{max-width:270px}.oc.k1{border-top:4px solid var(--red)}.oc.k2{border-top:4px solid var(--ink)}
+.av img{width:100%;height:100%;object-fit:cover}.av.has{border:3px solid var(--red);background:#fff}.av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;background:#f1f1f1;border:2px dashed #c9c9c9;display:grid;place-items:center;overflow:hidden}.av svg{width:44px;opacity:.45}
+.oc .nm{font:500 14px Inter,sans-serif;color:#8a8a8a;font-style:italic}.oc .nm.ok{font:700 15px Montserrat,sans-serif;color:var(--ink);font-style:normal}
+.oc .fn{font:700 14px/1.3 Montserrat,sans-serif;margin-top:6px;color:var(--red)}
+.row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative;padding-top:34px}
+.row6::before{content:"";position:absolute;top:0;left:calc((100% - 70px)/12);right:calc((100% - 70px)/12);height:2px;background:var(--red)}
+.row6 .oc::before{content:"";position:absolute;top:-35px;left:50%;width:2px;height:34px;background:var(--red)}
+.onote{font-size:13px;color:var(--mut);margin-top:18px}
+.fam{margin-top:64px;position:relative}.famf{aspect-ratio:16/7;border-radius:24px;background:repeating-linear-gradient(135deg,#f4f4f3 0 18px,#efefee 18px 36px);border:2px dashed #c9c9c9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#8a8a8a;text-align:center;padding:24px}.famf svg{width:min(220px,40%);opacity:.5}.famf b{font:800 clamp(18px,2vw,24px) Montserrat,sans-serif;color:#6a6a6a}.famf span{font-size:14px}.famc{position:absolute;left:28px;bottom:-18px;background:var(--red);color:#fff;font:700 14px Montserrat,sans-serif;padding:10px 18px;border-radius:999px}
+@media(max-width:600px){.famf{aspect-ratio:4/3}}
+@media(max-width:1000px){.row6{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:20px}.row6::before,.row6 .oc::before{display:none}}
+@media(max-width:860px){.dgb{grid-template-columns:1fr}.photo{aspect-ratio:1/1;max-width:340px}}
+@media(max-width:560px){.row6{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style>
+  <div class="dgb" id="dg">
+    <div class="rv">
+      <div class="photo has"><img src="assets/dg.webp" alt="Herbert KOFFI, Directeur Général d'Afrique Intelligence.CI" width="800" height="1000"></div>
+      <div class="dgn"><b>Herbert KOFFI</b><span class="fr">Directeur Général</span><span class="en">Chief Executive Officer</span></div>
+    </div>
+    <div class="rv">
+      <span class="kick"><span class="fr">Le mot du Directeur Général</span><span class="en">Message from the CEO</span></span>
+      <blockquote class="fr"><p>Chez Afrique Intelligence.CI, chaque ambition mérite une vision claire et des solutions pertinentes. Nous mettons l'intelligence, l'expertise et l'expérience au cœur de notre démarche.</p><p class="s">Nous analysons vos enjeux, révélons vos potentiels et construisons des réponses adaptées à vos réalités. De la réflexion à l'action, notre approche vise à transformer les idées en résultats concrets et durables.</p><p>Nous faisons de la stratégie un levier, de la compétence une force et de la performance une trajectoire.</p></blockquote>
+      <blockquote class="en"><p>At Afrique Intelligence.CI, every ambition deserves a clear vision and relevant solutions. We put intelligence, expertise and experience at the heart of our approach.</p><p class="s">We analyse your challenges, reveal your potential and build answers suited to your realities. From thinking to action, our approach turns ideas into concrete, lasting results.</p><p>We make strategy a lever, skills a strength and performance a trajectory.</p></blockquote>
+    </div>
+  </div>
+  <div class="org" id="organigramme">
+    <span class="kick"><span class="fr">L'organigramme</span><span class="en">Organisation chart</span></span>
+    <h2 class="fr">Notre équipe de direction</h2><h2 class="en">Our management team</h2>
+    <p class="lead fr">Une organisation claire, au service de nos clients et de nos quatre pôles.</p><p class="lead en">A clear organisation serving our clients and our four divisions.</p>
+    <div id="orgc"></div>
+    <p class="onote fr">Photos, noms et prénoms des autres responsables à compléter.</p><p class="onote en">Other managers' photos and names to be added.</p>
+  </div>
+  <div class="fam rv" id="famille">
+    <div class="famf"><svg viewBox="0 0 64 32" fill="#8a8a8a"><circle cx="16" cy="9" r="5"/><path d="M6 30c1-7 5-11 10-11s9 4 10 11z"/><circle cx="32" cy="7" r="5.6"/><path d="M21 30c1-8 5.5-12 11-12s10 4 11 12z"/><circle cx="48" cy="9" r="5"/><path d="M38 30c1-7 5-11 10-11s9 4 10 11z"/></svg><b class="fr">Photo de famille de l'équipe</b><b class="en">Team family photo</b><span class="fr">Emplacement réservé · format paysage conseillé (16:9)</span><span class="en">Reserved space · landscape format recommended (16:9)</span></div>
+    <div class="famc"><span class="fr">La famille Afrique Intelligence.CI</span><span class="en">The Afrique Intelligence.CI family</span></div>
+  </div>
+</div></section>
+<style>
+.meth{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:48px;counter-reset:s}
+.st{padding:0 22px 0 0;position:relative}.st .c{width:60px;height:60px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 22px Montserrat,sans-serif;position:relative;z-index:1;margin-bottom:22px}
+.st::before{content:"";position:absolute;top:30px;left:60px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 14px)}.st:last-child::before{display:none}
+.st h3{font-size:19px}.st small{display:block;font:600 13px Montserrat,sans-serif;color:var(--red);margin:4px 0 10px}.st p{color:var(--mut);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:6px}.st{display:grid;grid-template-columns:60px 1fr;gap:0 18px;padding-bottom:22px}.st .c{grid-row:span 3;margin:0}.st::before{top:60px;left:29px;width:2px;height:auto;bottom:0;right:auto;background:repeating-linear-gradient(180deg,var(--red) 0 8px,transparent 8px 14px)}.st:last-child::before{display:none}}
+</style>
+<section class="band meth" id="methodologie"><div class="wrap">
+  <span class="kick"><span class="fr">Notre méthodologie</span><span class="en">Our methodology</span></span>
+  <h2 class="fr">Une approche qui relie stratégie et action.</h2><h2 class="en">An approach that connects strategy and action.</h2>
+  <p class="lead fr" style="margin-top:16px">Un accompagnement structuré, du diagnostic au bilan.</p><p class="lead en" style="margin-top:16px">Structured support, from diagnosis to final review.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+<section class="band cta2"><div class="wrap">
+  <h2 class="fr">Construisons ensemble votre performance</h2><h2 class="en">Let's build your performance together</h2>
+  <p class="fr">Conseil, communication, médias ou formation : notre équipe commerciale vous répond.</p><p class="en">Consulting, communications, media or training: our sales team is here for you.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#devis"><span class="fr">Demander un devis</span><span class="en">Request a quote</span></a><a class="btn ghost" href="#poles"><span class="fr">Nos expertises</span><span class="en">Our expertise</span></a></div>
+</div></section>
+</main>
+<style>
+.ft{background:#000;color:#aaa;font-size:14px;padding:56px 0 28px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.3fr;gap:28px}.nl form{display:flex;gap:6px;margin-top:8px}.nl input{margin:0;border-radius:999px;min-height:46px;background:#111;border:1px solid #333;color:#fff}.nl button{flex:none;width:56px;border-radius:999px;border:0;background:var(--grad);color:#fff;font:800 14px Montserrat,sans-serif;cursor:pointer}.nl .msg{font-size:13px;color:#ddd;margin-top:8px;min-height:1em}.ft img{height:52px;width:auto;margin-bottom:16px}.ft h4{color:#fff;font-size:14px;margin-bottom:12px}.ft a{display:block;text-decoration:none;padding:3px 0}.ft a:hover{color:#fff}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.sn{width:42px;height:42px;border-radius:50%;display:grid!important;place-items:center;border:1px solid #333;color:#fff;padding:0!important;transition:.25s}.sn svg{width:18px;height:18px}.sn:hover{background:var(--red);border-color:var(--red);transform:translateY(-3px)}
+.fb{border-top:1px solid #222;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media(max-width:1000px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:480px){.fg{grid-template-columns:1fr}}
+</style>
+<footer class="ft"><div class="wrap">
+  <div class="fg">
+    <div><img src="assets/logo-white.png" alt="Afrique Intelligence.CI"><p class="fr">L'intelligence au service de votre performance.</p><p class="en">Intelligence driving your performance.</p><div class="soc"><a class="sn" href="https://www.facebook.com/afriqueintelligenceci" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.6V14h2.8v8z"/></svg></a><a class="sn" href="https://www.instagram.com/afriqueintelligenceci/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sn" href="https://www.linkedin.com/company/afrique-intelligence-ci/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a></div></div>
+    <div><h4 class="fr">Nos pôles</h4><h4 class="en">Divisions</h4><a href="#expertises">Afrique Intelligence.CI</a><a href="#vision24tv">Vision 24 TV</a><a href="#vision24info">Vision 24 Info</a><a href="#formation">Afrique Intelligence Formation</a></div>
+    <div><h4 class="fr">Entreprise</h4><h4 class="en">Company</h4><a href="#agence"><span class="fr">L'agence</span><span class="en">The agency</span></a><a href="#organigramme"><span class="fr">Organigramme</span><span class="en">Organisation chart</span></a><a href="#dg"><span class="fr">Directeur Général</span><span class="en">CEO</span></a><a href="#realisations"><span class="fr">Réalisations</span><span class="en">Projects</span></a><a href="#partenariats"><span class="fr">Partenariats</span><span class="en">Partnerships</span></a><a href="#carrieres"><span class="fr">Carrières</span><span class="en">Careers</span></a></div>
+    <div><h4>Contact</h4><a href="tel:+2250501067676">+225 05 01 06 76 76</a><a href="tel:+2250711802756">+225 07 11 80 27 56</a><a href="mailto:commercial@afriqueintelligence.org">commercial@afriqueintelligence.org</a><a href="#devis"><span class="fr">Demander un devis →</span><span class="en">Request a quote →</span></a></div>
+    <div class="nl"><h4>Newsletter</h4><p class="fr" style="margin:0">Nos actualités, offres et sessions de formation, chaque mois.</p><p class="en" style="margin:0">Our news, offers and training sessions, every month.</p><form id="nlf" novalidate><input id="nle" type="email" placeholder="e-mail" aria-label="E-mail"><button type="submit">OK</button></form><div class="msg" id="nlm" role="status"></div></div>
+  </div>
+  <div class="fb"><span>© 2026 AFRIQUE INTELLIGENCE.CI · RCCM CI-ABJ-0372021-B13-0376322</span><span>African Vision. Global Ambition.</span></div>
+</div></footer>
+<a class="wa" href="https://wa.me/2250501067676" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const $=s=>document.querySelector(s),root=document.documentElement;
+const exps=[["Conseil et stratégie","diagnostic, audit, positionnement, stratégie de marque, plan de communication et plan marketing","Strategy consulting","diagnosis, audit, positioning, brand strategy, communication and marketing plans"],
+["Communication institutionnelle","valorisation des missions, projets, résultats et engagements","Corporate communications","showcasing missions, projects, results and commitments"],
+["Communication digitale","présence en ligne, campagnes, calendrier éditorial et animation des plateformes","Digital communications","online presence, campaigns, editorial calendar and community management"],
+["E-réputation","veille, analyse de l'image, recommandations et accompagnement en situation sensible","E-reputation","monitoring, image analysis, recommendations and support in sensitive situations"],
+["Relations publiques et presse","communiqués, dossiers de presse, préparation des prises de parole et relations médias","Public and press relations","press releases, press kits, spokesperson preparation and media relations"],
+["Communication événementielle","conception des dispositifs, visibilité des partenaires, mobilisation des publics et coordination","Event communications","event design, partner visibility, audience mobilisation and coordination"],
+["Production de contenus","rédaction, photographie, vidéo, capsules et supports institutionnels ou promotionnels","Content production","copywriting, photography, video, short formats and corporate or promotional materials"],
+["Changement social et comportemental","sensibilisation, mobilisation communautaire et accompagnement au changement","Social and behaviour change","awareness, community mobilisation and change support"],
+["Communication de crise","préparation, éléments de langage, conseil et accompagnement","Crisis communications","preparedness, key messages, advice and support"]];
+$('#xl').innerHTML=exps.map(e=>`<li><div><b class="fr">${e[0]}</b><b class="en">${e[2]}</b><br><span class="fr">${e[1]}</span><span class="en">${e[3]}</span></div></li>`).join('');
+const steps=[["Comprendre","Understand","Analyse du contexte, des objectifs, des publics et des contraintes.","Analysis of context, objectives, audiences and constraints."],["Conseiller","Advise","Recommandations stratégiques cohérentes avec votre positionnement et vos moyens.","Strategic recommendations aligned with your positioning and resources."],["Concevoir","Design","Création des messages, contenus, supports et dispositifs.","Creation of messages, content, materials and set-ups."],["Déployer","Implement","Mise en œuvre et coordination des intervenants selon le calendrier.","Roll-out and coordination of stakeholders on schedule."],["Évaluer","Evaluate","Suivi des résultats et bilan des actions.","Results tracking and final review."]];
+$('#steps').innerHTML=steps.map((s,i)=>`<div class="st rv"><div class="c">${i+1}</div><h3><span class="fr">${s[0]}</span><span class="en">${s[1]}</span></h3><small><span class="fr">${s[1]}</span><span class="en">${s[0]}</span></small><p><span class="fr">${s[2]}</span><span class="en">${s[3]}</span></p></div>`).join('');
+const rub=[["Vision 24 TV Live","Lecteur de diffusion en direct","Live streaming player"],["Replay","Rediffusion des émissions","Catch-up of shows"],["Nos programmes|Our shows","Grille des programmes","TV schedule"],["Reportages|Reports","Bibliothèque vidéo","Video library"],["Tourisme et territoires|Tourism & regions","Découverte des destinations","Discovering destinations"],["Publicité|Advertising","Réservation d'espaces publicitaires","Ad space booking"],["Production","Demande de prestation audiovisuelle","Audiovisual service requests"],["Sponsoring","Partenariats et sponsoring d'émissions","Show partnerships and sponsorship"]];
+$('#rub').innerHTML=rub.map(r=>{const[a,b]=(r[0]+'|'+r[0]).split('|');return`<div><b><span class="fr">${a}</span><span class="en">${b}</span></b><p><span class="fr">${r[1]}</span><span class="en">${r[2]}</span></p></div>`}).join('');
+const svc=[["Production audiovisuelle","Audiovisual production",["Captation 1 à 4 caméras","Location de studio","Émission Web TV / plateau","Interview, publireportage","Film institutionnel, documentaire","Film publicitaire, aftermovie","Montage, motion design, voix off"]],["Diffusion en direct","Live broadcasting",["Live streaming 1 à 4 caméras","Diffusion sur 1 à 3 plateformes","Régie vidéo événementielle","Conférences, sport, cérémonies officielles","Habillage graphique de diffusion"]],["Photographie professionnelle","Professional photography",["Shooting corporate / extérieur","Portrait de dirigeant","Événementiel et sportif","Packs 50 / 100 photos","Galerie institutionnelle"]],["Publicité et espaces média","Advertising & media space",["Spot Web TV 30 / 60 s","Interview sponsorisée","Placement de logo, bandeau","Sponsoring d'émission","Campagnes et partenariats média"]]];
+$('#svc').innerHTML=svc.map(s=>`<h4><span class="fr">${s[0]}</span><span class="en">${s[1]}</span></h4><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
+const cat=[["Entrepreneuriat et gestion","Entrepreneurship & Business Management"],["Management et leadership","Management & Leadership"],["Qualité, sécurité, hygiène et environnement","Quality, Health, Safety & Environment"],["Comptabilité et trésorerie","Accounting & Treasury Management"],["Communication, médias et digital","Communications, Media & Digital"],["Santé et métiers de la santé","Health & Healthcare Professions"],["Intelligence artificielle","Artificial Intelligence"],["Insertion professionnelle","Career Development"],["Qualité de service et satisfaction client","Service Quality & Customer Satisfaction"],["Transformation digitale et innovation","Digital Transformation & Innovation"],["Gestion des coopératives","Cooperative Management"]];
+$('#cat').innerHTML=cat.map((c,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i><span><span class="fr">${c[0]}</span><span class="en">${c[1]}</span></span></li>`).join('');
+const off=[["ESSENTIELLE","Essential Communication","Une solution adaptée aux besoins fondamentaux de communication des organisations.","A solution for organisations' core communication needs."],["BUSINESS","Business Communication","Une stratégie de communication orientée développement et visibilité.","A communication strategy geared to growth and visibility."],["PREMIUM","Premium Communication","Un accompagnement renforcé et personnalisé.","Enhanced, personalised support."],["CORPORATE 360°","360° Corporate Communication","Un dispositif intégré de conseil, communication et visibilité médiatique.","An integrated set-up of consulting, communications and media visibility."]];
+$('#offers').innerHTML=off.map((o,i)=>`<div class="of rv${i==3?' hi':''}"><h3>${o[0]}</h3><em>${o[1]}</em><p><span class="fr">${o[2]}</span><span class="en">${o[3]}</span></p><p class="pr"><span class="fr">Sur devis</span><span class="en">On quotation</span></p><a class="btn${i==3?'':' ghost'}" href="#devis" data-offer="${o[0]}"><span class="fr">Demander un devis</span><span class="en">Request a quote</span></a></div>`).join('');
+
+/* flash ticker */
+const flash=[["Vision 24 TV","Web TV diffusée depuis septembre 2022","Web TV on air since September 2022"],["Formation","11 domaines de formation professionnelle","11 professional training fields"],["Offres","Corporate 360° : conseil, communication et visibilité","Corporate 360°: consulting, communications and visibility"],["Live","Streaming multicaméra pour vos événements","Multi-camera streaming for your events"],["Vision 24 Info","Espaces publicitaires et publireportages disponibles","Advertising space and advertorials available"],["Contact","+225 05 01 06 76 76 · commercial@afriqueintelligence.org","+225 05 01 06 76 76 · commercial@afriqueintelligence.org"]];
+const tkH=flash.map(f=>`<span><b>${f[0]}</b><span class="fr">${f[1]}</span><span class="en">${f[2]}</span></span>`).join('');$('#tk').innerHTML=tkH+tkH;
+/* shows */
+const shows=[["Tête-à-tête","Entretiens","Interviews"],["Regard sportif","Sport","Sport"],["Stars Time","Culture & people","Culture & celebrities"],["Flash Info","Actualité","News"],["Journal télévisé","Information","News bulletin"],["Vision féminine","Société","Society"],["Top Santé","Santé","Health"],["Micro-trottoir","Paroles de citoyens","Voices from the street"],["Budget Agni","Tourisme & territoires","Tourism & regions"],["Côte d'Ivoire, tu connais ?","Tourisme & territoires","Tourism & regions"],["À la loupe","Tourisme & territoires","Tourism & regions"],["Weekend vibes","Tourisme & territoires","Tourism & regions"]];
+$('#em').innerHTML=shows.map(s=>`<article><div class="th"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></i><b>${s[0]}</b></div><div class="tx2"><small>VISION 24 TV</small><p><span class="fr">${s[1]}</span><span class="en">${s[2]}</span></p></div></article>`).join('');
+const em=$('#em');$('#ep').onclick=()=>em.scrollBy({left:-300,behavior:'smooth'});$('#en2').onclick=()=>em.scrollBy({left:300,behavior:'smooth'});
+/* newsletter */
+$('#nlf').addEventListener('submit',e=>{e.preventDefault();const en=root.dataset.lang=='en',v=$('#nle').value.trim();$('#nlm').textContent=/^\S+@\S+\.\S+$/.test(v)?(en?'Thank you — sign-up will be active once the newsletter tool is connected.':"Merci — l'inscription sera active dès que l'outil de newsletter sera connecté."):(en?'Please enter a valid e-mail.':'Merci de saisir un e-mail valide.')});
+/* org chart */
+const av='<div class="av"><svg viewBox="0 0 24 24" fill="#8a8a8a"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"/></svg></div>';
+const oc=(fr,en,name,k='',img='')=>`<div class="oc ${k}">${img?`<div class="av has"><img src="assets/${img}" alt="${name}"></div>`:av}<div class="nm${name?' ok':''}">${name||'<span class="fr">Nom et prénom</span><span class="en">Full name</span>'}</div><div class="fn"><span class="fr">${fr}</span><span class="en">${en}</span></div></div>`;
+const svcs=[["Direction des ressources humaines","Human Resources","Dr. KOUAME Kondo Adjoua Nadège","nadege-av.webp"],["Service financier","Finance"],["Service commercial et marketing","Sales &amp; Marketing"],["Service technique et digital","Technical &amp; Digital"],["Service formation","Training"],["Service média","Media"]];
+$('#orgc').innerHTML=`<div class="lv">${oc('Direction Générale','General Management','Herbert KOFFI','k1','dg-av.webp')}</div><div class="vl"></div><div class="lv">${oc('Direction Générale Adjointe (DGA)','Deputy General Management','Dr. KOUAME Kondo Adjoua Nadège','k2','nadege-av.webp')}</div><div class="vl"></div><div class="row6">${svcs.map(s=>oc(s[0],s[1],s[2]||'','',s[3]||'')).join('')}</div>`;
+/* ===== motion ===== */
+root.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const kw1=['STRATÉGIE','VISIBILITÉ','PRODUCTION','COMPÉTENCES','INFLUENCE','PERFORMANCE'];
+const k1h=kw1.map((w,i)=>`<span class="${i%2?'o':''}">${w}</span><span><i>✦</i></span>`).join('');$('#k1').innerHTML=k1h+k1h;
+const k2h='<span>AFRICAN VISION. GLOBAL AMBITION.</span><span>CONSULTING • COMMUNICATIONS • MEDIA • TRAINING</span><span>L’INTELLIGENCE AU SERVICE DE VOTRE PERFORMANCE</span>';$('#k2').innerHTML=k2h+k2h;
+function split(el){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';const inn=document.createElement('span');inn.textContent=t;inn.style.setProperty('--d',(i++*0.07)+'s');w.appendChild(inn);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType==1)walk(c)})};walk(el);el.classList.add('split')}
+document.querySelectorAll('.sl h1, h2').forEach(split);
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('h2.split').forEach(h=>io2.observe(h));
+/* counters */
+const ioC=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ioC.unobserve(e.target);const b=e.target,n=+b.dataset.n,f=+(b.dataset.f||0),pad=+(b.dataset.p||0),fmt=v=>String(v).padStart(pad,'0');if(RM){b.textContent=fmt(n);return}const t0=performance.now(),D=1800;const step=t=>{const k=Math.min(1,(t-t0)/D),e2=1-Math.pow(1-k,4);b.textContent=fmt(Math.round(f+(n-f)*e2));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(b=>ioC.observe(b));
+/* scroll progress */
+const pr=document.createElement('div');pr.className='prog';document.body.appendChild(pr);
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
+/* tilt */
+if(!RM&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.pole,.of,.oc').forEach(c=>{c.classList.add('tilt');c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateX(${-y*6}deg) rotateY(${x*8}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+/* realisations carousel */
+const car=$('#car');let ct;const cstep=d=>{const w=car.firstElementChild.getBoundingClientRect().width+18;if(d>0&&car.scrollLeft+car.clientWidth>=car.scrollWidth-4)car.scrollTo({left:0,behavior:'smooth'});else car.scrollBy({left:d*w,behavior:'smooth'})};
+$('#rp').onclick=()=>{cstep(-1);cres()};$('#rn').onclick=()=>{cstep(1);cres()};
+const cres=()=>{clearInterval(ct);if(!RM)ct=setInterval(()=>cstep(1),4200)};car.addEventListener('pointerenter',()=>clearInterval(ct));car.addEventListener('pointerleave',cres);cres();
+/* digital africa map */
+{const AF=[[162,5],[171,5],[181,5],[190,5],[199,5],[208,5],[97,14],[125,14],[134,14],[144,14],[153,14],[162,14],[171,14],[181,14],[190,14],[199,14],[208,14],[88,23],[97,23],[106,23],[116,23],[125,23],[134,23],[144,23],[153,23],[162,23],[171,23],[181,23],[190,23],[199,23],[208,23],[79,32],[88,32],[97,32],[106,32],[116,32],[125,32],[134,32],[144,32],[153,32],[162,32],[171,32],[181,32],[190,32],[199,32],[208,32],[69,42],[79,42],[88,42],[97,42],[106,42],[116,42],[125,42],[134,42],[144,42],[153,42],[162,42],[171,42],[181,42],[190,42],[199,42],[208,42],[218,42],[227,42],[236,42],[282,42],[292,42],[69,51],[79,51],[88,51],[97,51],[106,51],[116,51],[125,51],[134,51],[144,51],[153,51],[162,51],[171,51],[181,51],[190,51],[199,51],[208,51],[218,51],[227,51],[236,51],[245,51],[255,51],[273,51],[282,51],[292,51],[301,51],[310,51],[319,51],[329,51],[338,51],[347,51],[356,51],[366,51],[375,51],[60,60],[69,60],[79,60],[88,60],[97,60],[106,60],[116,60],[125,60],[134,60],[144,60],[153,60],[162,60],[171,60],[181,60],[190,60],[199,60],[208,60],[218,60],[227,60],[236,60],[245,60],[255,60],[264,60],[273,60],[282,60],[292,60],[301,60],[310,60],[319,60],[329,60],[338,60],[347,60],[356,60],[366,60],[375,60],[42,69],[51,69],[60,69],[69,69],[79,69],[88,69],[97,69],[106,69],[116,69],[125,69],[134,69],[144,69],[153,69],[162,69],[171,69],[181,69],[190,69],[199,69],[208,69],[218,69],[227,69],[236,69],[245,69],[255,69],[264,69],[273,69],[282,69],[292,69],[301,69],[310,69],[319,69],[329,69],[338,69],[347,69],[356,69],[366,69],[375,69],[32,79],[42,79],[51,79],[60,79],[69,79],[79,79],[88,79],[97,79],[106,79],[116,79],[125,79],[134,79],[144,79],[153,79],[162,79],[171,79],[181,79],[190,79],[199,79],[208,79],[218,79],[227,79],[236,79],[245,79],[255,79],[264,79],[273,79],[282,79],[292,79],[301,79],[310,79],[319,79],[329,79],[338,79],[347,79],[356,79],[366,79],[375,79],[23,88],[32,88],[42,88],[51,88],[60,88],[69,88],[79,88],[88,88],[97,88],[106,88],[116,88],[125,88],[134,88],[144,88],[153,88],[162,88],[171,88],[181,88],[190,88],[199,88],[208,88],[218,88],[227,88],[236,88],[245,88],[255,88],[264,88],[273,88],[282,88],[292,88],[301,88],[310,88],[319,88],[329,88],[338,88],[347,88],[356,88],[366,88],[375,88],[14,97],[23,97],[32,97],[42,97],[51,97],[60,97],[69,97],[79,97],[88,97],[97,97],[106,97],[116,97],[125,97],[134,97],[144,97],[153,97],[162,97],[171,97],[181,97],[190,97],[199,97],[208,97],[218,97],[227,97],[236,97],[245,97],[255,97],[264,97],[273,97],[282,97],[292,97],[301,97],[310,97],[319,97],[329,97],[338,97],[347,97],[356,97],[366,97],[375,97],[384,97],[14,106],[23,106],[32,106],[42,106],[51,106],[60,106],[69,106],[79,106],[88,106],[97,106],[106,106],[116,106],[125,106],[134,106],[144,106],[153,106],[162,106],[171,106],[181,106],[190,106],[199,106],[208,106],[218,106],[227,106],[236,106],[245,106],[255,106],[264,106],[273,106],[282,106],[292,106],[301,106],[310,106],[319,106],[329,106],[338,106],[347,106],[356,106],[366,106],[375,106],[384,106],[14,116],[23,116],[32,116],[42,116],[51,116],[60,116],[69,116],[79,116],[88,116],[97,116],[106,116],[116,116],[125,116],[134,116],[144,116],[153,116],[162,116],[171,116],[181,116],[190,116],[199,116],[208,116],[218,116],[227,116],[236,116],[245,116],[255,116],[264,116],[273,116],[282,116],[292,116],[301,116],[310,116],[319,116],[329,116],[338,116],[347,116],[356,116],[366,116],[375,116],[384,116],[394,116],[14,125],[23,125],[32,125],[42,125],[51,125],[60,125],[69,125],[79,125],[88,125],[97,125],[106,125],[116,125],[125,125],[134,125],[144,125],[153,125],[162,125],[171,125],[181,125],[190,125],[199,125],[208,125],[218,125],[227,125],[236,125],[245,125],[255,125],[264,125],[273,125],[282,125],[292,125],[301,125],[310,125],[319,125],[329,125],[338,125],[347,125],[356,125],[366,125],[375,125],[384,125],[394,125],[403,125],[14,134],[23,134],[32,134],[42,134],[51,134],[60,134],[69,134],[79,134],[88,134],[97,134],[106,134],[116,134],[125,134],[134,134],[144,134],[153,134],[162,134],[171,134],[181,134],[190,134],[199,134],[208,134],[218,134],[227,134],[236,134],[245,134],[255,134],[264,134],[273,134],[282,134],[292,134],[301,134],[310,134],[319,134],[329,134],[338,134],[347,134],[356,134],[366,134],[375,134],[384,134],[394,134],[403,134],[14,144],[23,144],[32,144],[42,144],[51,144],[60,144],[69,144],[79,144],[88,144],[97,144],[106,144],[116,144],[125,144],[134,144],[144,144],[153,144],[162,144],[171,144],[181,144],[190,144],[199,144],[208,144],[218,144],[227,144],[236,144],[245,144],[255,144],[264,144],[273,144],[282,144],[292,144],[301,144],[310,144],[319,144],[329,144],[338,144],[347,144],[356,144],[366,144],[375,144],[384,144],[394,144],[403,144],[412,144],[5,153],[14,153],[23,153],[32,153],[42,153],[51,153],[60,153],[69,153],[79,153],[88,153],[97,153],[106,153],[116,153],[125,153],[134,153],[144,153],[153,153],[162,153],[171,153],[181,153],[190,153],[199,153],[208,153],[218,153],[227,153],[236,153],[245,153],[255,153],[264,153],[273,153],[282,153],[292,153],[301,153],[310,153],[319,153],[329,153],[338,153],[347,153],[356,153],[366,153],[375,153],[384,153],[394,153],[403,153],[412,153],[5,162],[14,162],[23,162],[32,162],[42,162],[51,162],[60,162],[69,162],[79,162],[88,162],[97,162],[106,162],[116,162],[125,162],[134,162],[144,162],[153,162],[162,162],[171,162],[181,162],[190,162],[199,162],[208,162],[218,162],[227,162],[236,162],[245,162],[255,162],[264,162],[273,162],[282,162],[292,162],[301,162],[310,162],[319,162],[329,162],[338,162],[347,162],[356,162],[366,162],[375,162],[384,162],[394,162],[403,162],[412,162],[421,162],[5,171],[14,171],[23,171],[32,171],[42,171],[51,171],[60,171],[69,171],[79,171],[88,171],[97,171],[106,171],[116,171],[125,171],[134,171],[144,171],[153,171],[162,171],[171,171],[181,171],[190,171],[199,171],[208,171],[218,171],[227,171],[236,171],[245,171],[255,171],[264,171],[273,171],[282,171],[292,171],[301,171],[310,171],[319,171],[329,171],[338,171],[347,171],[356,171],[366,171],[375,171],[384,171],[394,171],[403,171],[412,171],[421,171],[431,171],[440,171],[14,181],[23,181],[32,181],[42,181],[51,181],[60,181],[69,181],[79,181],[88,181],[97,181],[106,181],[116,181],[125,181],[134,181],[144,181],[153,181],[162,181],[171,181],[181,181],[190,181],[199,181],[208,181],[218,181],[227,181],[236,181],[245,181],[255,181],[264,181],[273,181],[282,181],[292,181],[301,181],[310,181],[319,181],[329,181],[338,181],[347,181],[356,181],[366,181],[375,181],[384,181],[394,181],[403,181],[412,181],[421,181],[431,181],[440,181],[23,190],[32,190],[42,190],[51,190],[60,190],[69,190],[79,190],[88,190],[97,190],[106,190],[116,190],[125,190],[134,190],[144,190],[153,190],[162,190],[171,190],[181,190],[190,190],[199,190],[208,190],[218,190],[227,190],[236,190],[245,190],[255,190],[264,190],[273,190],[282,190],[292,190],[301,190],[310,190],[319,190],[329,190],[338,190],[347,190],[356,190],[366,190],[375,190],[384,190],[394,190],[403,190],[412,190],[421,190],[431,190],[440,190],[449,190],[468,190],[477,190],[486,190],[495,190],[32,199],[42,199],[51,199],[60,199],[69,199],[79,199],[88,199],[97,199],[106,199],[116,199],[125,199],[134,199],[144,199],[153,199],[162,199],[171,199],[181,199],[190,199],[199,199],[208,199],[218,199],[227,199],[236,199],[245,199],[255,199],[264,199],[273,199],[282,199],[292,199],[301,199],[310,199],[319,199],[329,199],[338,199],[347,199],[356,199],[366,199],[375,199],[384,199],[394,199],[403,199],[412,199],[421,199],[431,199],[440,199],[449,199],[458,199],[468,199],[477,199],[486,199],[495,199],[42,208],[51,208],[60,208],[69,208],[79,208],[88,208],[97,208],[106,208],[116,208],[125,208],[134,208],[144,208],[153,208],[162,208],[171,208],[181,208],[190,208],[199,208],[208,208],[218,208],[227,208],[236,208],[245,208],[255,208],[264,208],[273,208],[282,208],[292,208],[301,208],[310,208],[319,208],[329,208],[338,208],[347,208],[356,208],[366,208],[375,208],[384,208],[394,208],[403,208],[412,208],[421,208],[431,208],[440,208],[449,208],[458,208],[468,208],[477,208],[486,208],[51,218],[60,218],[69,218],[79,218],[88,218],[97,218],[106,218],[116,218],[125,218],[134,218],[144,218],[162,218],[171,218],[181,218],[190,218],[199,218],[208,218],[218,218],[227,218],[236,218],[245,218],[255,218],[264,218],[273,218],[282,218],[292,218],[301,218],[310,218],[319,218],[329,218],[338,218],[347,218],[356,218],[366,218],[375,218],[384,218],[394,218],[403,218],[412,218],[421,218],[431,218],[440,218],[449,218],[458,218],[468,218],[477,218],[486,218],[69,227],[79,227],[171,227],[181,227],[190,227],[199,227],[208,227],[218,227],[227,227],[236,227],[245,227],[255,227],[264,227],[273,227],[282,227],[292,227],[301,227],[310,227],[319,227],[329,227],[338,227],[347,227],[356,227],[366,227],[375,227],[384,227],[394,227],[403,227],[412,227],[421,227],[431,227],[440,227],[449,227],[458,227],[468,227],[477,227],[199,236],[208,236],[218,236],[227,236],[236,236],[245,236],[255,236],[264,236],[273,236],[282,236],[292,236],[301,236],[310,236],[319,236],[329,236],[338,236],[347,236],[356,236],[366,236],[375,236],[384,236],[394,236],[403,236],[412,236],[421,236],[431,236],[440,236],[449,236],[458,236],[468,236],[477,236],[199,245],[208,245],[218,245],[227,245],[236,245],[245,245],[255,245],[264,245],[273,245],[282,245],[292,245],[301,245],[310,245],[319,245],[329,245],[338,245],[347,245],[356,245],[366,245],[375,245],[384,245],[394,245],[403,245],[412,245],[421,245],[431,245],[440,245],[449,245],[458,245],[199,255],[208,255],[218,255],[227,255],[236,255],[245,255],[255,255],[264,255],[273,255],[282,255],[292,255],[301,255],[310,255],[319,255],[329,255],[338,255],[347,255],[356,255],[366,255],[375,255],[384,255],[394,255],[403,255],[412,255],[421,255],[431,255],[440,255],[449,255],[199,264],[208,264],[218,264],[227,264],[236,264],[245,264],[255,264],[264,264],[273,264],[282,264],[292,264],[301,264],[310,264],[319,264],[329,264],[338,264],[347,264],[356,264],[366,264],[375,264],[384,264],[394,264],[403,264],[412,264],[421,264],[431,264],[440,264],[199,273],[208,273],[218,273],[227,273],[236,273],[245,273],[255,273],[264,273],[273,273],[282,273],[292,273],[301,273],[310,273],[319,273],[329,273],[338,273],[347,273],[356,273],[366,273],[375,273],[384,273],[394,273],[403,273],[412,273],[421,273],[431,273],[218,282],[227,282],[236,282],[245,282],[255,282],[264,282],[273,282],[282,282],[292,282],[301,282],[310,282],[319,282],[329,282],[338,282],[347,282],[356,282],[366,282],[375,282],[384,282],[394,282],[403,282],[412,282],[421,282],[218,292],[227,292],[236,292],[245,292],[255,292],[264,292],[273,292],[282,292],[292,292],[301,292],[310,292],[319,292],[329,292],[338,292],[347,292],[356,292],[366,292],[375,292],[384,292],[394,292],[403,292],[412,292],[421,292],[227,301],[236,301],[245,301],[255,301],[264,301],[273,301],[282,301],[292,301],[301,301],[310,301],[319,301],[329,301],[338,301],[347,301],[356,301],[366,301],[375,301],[384,301],[394,301],[403,301],[412,301],[227,310],[236,310],[245,310],[255,310],[264,310],[273,310],[282,310],[292,310],[301,310],[310,310],[319,310],[329,310],[338,310],[347,310],[356,310],[366,310],[375,310],[384,310],[394,310],[403,310],[412,310],[421,310],[227,319],[236,319],[245,319],[255,319],[264,319],[273,319],[282,319],[292,319],[301,319],[310,319],[319,319],[329,319],[338,319],[347,319],[356,319],[366,319],[375,319],[384,319],[394,319],[403,319],[412,319],[421,319],[236,329],[245,329],[255,329],[264,329],[273,329],[282,329],[292,329],[301,329],[310,329],[319,329],[329,329],[338,329],[347,329],[356,329],[366,329],[375,329],[384,329],[394,329],[403,329],[412,329],[421,329],[236,338],[245,338],[255,338],[264,338],[273,338],[282,338],[292,338],[301,338],[310,338],[319,338],[329,338],[338,338],[347,338],[356,338],[366,338],[375,338],[384,338],[394,338],[403,338],[412,338],[421,338],[227,347],[236,347],[245,347],[255,347],[264,347],[273,347],[282,347],[292,347],[301,347],[310,347],[319,347],[329,347],[338,347],[347,347],[356,347],[366,347],[375,347],[384,347],[394,347],[403,347],[412,347],[421,347],[218,356],[227,356],[236,356],[245,356],[255,356],[264,356],[273,356],[282,356],[292,356],[301,356],[310,356],[319,356],[329,356],[338,356],[347,356],[356,356],[366,356],[375,356],[384,356],[394,356],[403,356],[412,356],[421,356],[218,366],[227,366],[236,366],[245,366],[255,366],[264,366],[273,366],[282,366],[292,366],[301,366],[310,366],[319,366],[329,366],[338,366],[347,366],[356,366],[366,366],[375,366],[384,366],[394,366],[403,366],[412,366],[421,366],[477,366],[486,366],[218,375],[227,375],[236,375],[245,375],[255,375],[264,375],[273,375],[282,375],[292,375],[301,375],[310,375],[319,375],[329,375],[338,375],[347,375],[356,375],[366,375],[375,375],[384,375],[394,375],[403,375],[458,375],[468,375],[477,375],[486,375],[227,384],[236,384],[245,384],[255,384],[264,384],[273,384],[282,384],[292,384],[301,384],[310,384],[319,384],[329,384],[338,384],[347,384],[356,384],[366,384],[375,384],[384,384],[458,384],[468,384],[477,384],[486,384],[236,394],[245,394],[255,394],[264,394],[273,394],[282,394],[292,394],[301,394],[310,394],[319,394],[329,394],[338,394],[347,394],[356,394],[366,394],[375,394],[458,394],[468,394],[477,394],[236,403],[245,403],[255,403],[264,403],[273,403],[282,403],[292,403],[301,403],[310,403],[319,403],[329,403],[338,403],[347,403],[356,403],[366,403],[375,403],[449,403],[458,403],[468,403],[477,403],[236,412],[245,412],[255,412],[264,412],[273,412],[282,412],[292,412],[301,412],[310,412],[319,412],[329,412],[338,412],[347,412],[356,412],[366,412],[375,412],[384,412],[449,412],[458,412],[468,412],[477,412],[245,421],[255,421],[264,421],[273,421],[282,421],[292,421],[301,421],[310,421],[319,421],[329,421],[338,421],[347,421],[356,421],[366,421],[375,421],[449,421],[458,421],[468,421],[245,431],[255,431],[264,431],[273,431],[282,431],[292,431],[301,431],[310,431],[319,431],[329,431],[338,431],[347,431],[356,431],[366,431],[458,431],[255,440],[264,440],[273,440],[282,440],[292,440],[301,440],[310,440],[319,440],[329,440],[338,440],[347,440],[356,440],[255,449],[264,449],[273,449],[282,449],[292,449],[301,449],[310,449],[319,449],[329,449],[338,449],[347,449],[356,449],[264,458],[273,458],[282,458],[292,458],[301,458],[310,458],[319,458],[329,458],[338,458],[347,458],[264,468],[273,468],[282,468],[292,468],[301,468],[310,468],[319,468],[329,468],[338,468],[264,477],[273,477],[282,477],[292,477],[301,477],[310,477],[319,477]],CI={"Abidjan":[97,218],"Dakar":[5,153],"Lagos":[153,208],"Le Caire":[356,51],"Nairobi":[394,255],"Johannesburg":[329,431],"Casablanca":[79,32],"Kinshasa":[236,282],"Addis-Abeba":[412,190]},ns='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const g=$('#amdots');if(g){AF.forEach((p,i)=>{const c=mk('circle',{cx:p[0],cy:p[1],r:2.7});c.style.setProperty('--d',(p[1]/484*1.4).toFixed(2)+'s');if(i%9==0){c.classList.add('tw');c.style.setProperty('--t',(-(i*.37)%3.2).toFixed(2)+'s')}else if(i%4==0)c.classList.add('b');g.appendChild(c)});
+ const hub=CI['Abidjan'],arcs=$('#amarcs'),cg=$('#amcities');let n=0;
+ for(const k in CI){const [x,y]=CI[k];if(k!=='Abidjan'){const mx=(hub[0]+x)/2,my=(hub[1]+y)/2-Math.hypot(x-hub[0],y-hub[1])*.35;const d=`M${hub[0]},${hub[1]} Q${mx},${my} ${x},${y}`;const pa=mk('path',{d,class:'amarc'});pa.style.animationDelay=(-n*.2)+'s';arcs.appendChild(pa);
+   if(!RM){const pk=mk('circle',{r:3.2,class:'pk'});const am=mk('animateMotion',{dur:(2.6+n*.35)+'s',repeatCount:'indefinite',path:d,begin:(n*.3)+'s'});pk.appendChild(am);arcs.appendChild(pk)}n++}
+  const gg=mk('g',{class:k==='Abidjan'?'hub':''});gg.appendChild(mk('circle',{cx:x,cy:y,r:k==='Abidjan'?7:4,class:'ring',style:`animation-delay:${-n*.3}s`}));gg.appendChild(mk('circle',{cx:x,cy:y,r:k==='Abidjan'?6:3.4,class:'city',fill:k==='Abidjan'?'#ff3b3b':'#fff'}));
+  const lab=mk('text',{x:x+(x>380?-10:10),y:k==='Lagos'?y+20:y-8,class:'clab','text-anchor':x>380?'end':'start'});lab.textContent=k==='Abidjan'?'ABIDJAN':k;gg.appendChild(lab);cg.appendChild(gg)}}}
+/* logo slots */
+const slot=n=>Array.from({length:n},(_,i)=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><span class="fr">Logo ${i+1}</span><span class="en">Logo ${i+1}</span></div>`).join('');
+$('#lgp').innerHTML=slot(6);$('#lgc').innerHTML=slot(10)+slot(10);
+/* language */
+const ph={fr:{nom:"Votre nom",org:"Entreprise / institution",mail:"vous@exemple.com",tel:"+225 …",msg:"Décrivez votre projet, vos délais et votre budget indicatif."},en:{nom:"Your name",org:"Company / institution",mail:"you@example.com",tel:"+225 …",msg:"Describe your project, timeline and indicative budget."}};
+function setLang(l){root.dataset.lang=l;root.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));for(const k in ph[l]){const e=$('#f-'+k);if(e)e.placeholder=ph[l][k]}try{localStorage.setItem('ai-lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved='fr';try{saved=localStorage.getItem('ai-lang')||'fr'}catch(e){}setLang(saved);
+
+/* menu */
+const nav=$('#nav'),bg=$('#burger');
+bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+/* router: home / agence page */
+const homeV=$('#home'),agV=$('#agence');
+function route(){const h=decodeURIComponent(location.hash.slice(1));const t=h?document.getElementById(h):null;const inAg=h==='agence'||(!!t&&agV.contains(t));const was=agV.hidden;homeV.hidden=inAg;agV.hidden=!inAg;
+  const key=inAg?'agence':(['poles','expertises','vision24tv','vision24info','offres'].includes(h)?'poles':h||'accueil');
+  nav.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));
+  document.title=inAg?(root.dataset.lang==='en'?'The agency – Afrique Intelligence.CI':"L'agence – Afrique Intelligence.CI"):'Afrique Intelligence.CI';
+  if(h==='agence'||(!h)){scrollTo({top:0,behavior:was!==agV.hidden?'auto':'smooth'})}else if(t){if(was!==agV.hidden){scrollTo(0,0);requestAnimationFrame(()=>t.scrollIntoView())}else t.scrollIntoView()}}
+addEventListener('hashchange',route);route();
+
+/* slider */
+const sc=$('#slides'),sl=[...sc.children],dots=$('#dots');let cur=0,timer;
+dots.innerHTML=sl.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');
+const db=[...dots.children];
+function go(i){cur=(i+sl.length)%sl.length;sc.scrollTo({left:sl[cur].offsetLeft,behavior:'smooth'})}
+const vd=$('#vd');vd.innerHTML=sl.map(()=>'<i></i>').join('');
+function mark(){sl.forEach((x,i)=>x.classList.toggle('act',i==cur));db.forEach((b,i)=>b.setAttribute('aria-current',i==cur));[...vd.children].forEach((d,i)=>d.classList.toggle('on',i==cur));$('#cnt').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${String(sl.length).padStart(2,'0')}`}
+db.forEach((b,i)=>b.onclick=()=>{go(i);restart()});
+$('#prev').onclick=()=>{go(cur-1);restart()};$('#next').onclick=()=>{go(cur+1);restart()};
+sc.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){go(cur+1);restart()}if(e.key=='ArrowLeft'){go(cur-1);restart()}});
+let st;sc.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{cur=Math.round(sc.scrollLeft/sc.clientWidth);mark()},80)});
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function restart(){clearInterval(timer);if(!rm)timer=setInterval(()=>go(cur+1),6500)}
+sc.addEventListener('pointerenter',()=>clearInterval(timer));sc.addEventListener('pointerleave',restart);
+mark();restart();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* offers -> form */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-offer]');if(a){$('#f-pole').value='Offre Corporate / Corporate package';$('#f-msg').value=(root.dataset.lang=='en'?'Package: ':'Offre : ')+a.dataset.offer+'\n'}});
+
+/* quote form */
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#devis').addEventListener('submit',e=>{e.preventDefault();const en=root.dataset.lang=='en',out=$('#out');
+  const v=k=>$('#f-'+k).value.trim();
+  const miss=['nom','mail','msg'].filter(k=>!v(k));const badMail=v('mail')&&!/^\S+@\S+\.\S+$/.test(v('mail'));
+  ['nom','mail','msg'].forEach(k=>$('#f-'+k).style.borderColor=miss.includes(k)||(k=='mail'&&badMail)?'#E60000':'');
+  if(miss.length||badMail){out.className='out on';out.textContent=en?'Please fill in the required fields (*) with a valid e-mail.':'Merci de remplir les champs obligatoires (*) avec un e-mail valide.';return}
+  const body=`${en?'Name':'Nom'}: ${v('nom')}\n${en?'Organisation':'Organisation'}: ${v('org')}\nE-mail: ${v('mail')}\n${en?'Phone':'Téléphone'}: ${v('tel')}\n${en?'Division':'Pôle'}: ${v('pole')}\n\n${v('msg')}`;
+  const subj=(en?'Quote request – ':'Demande de devis – ')+v('pole');
+  const href='mailto:commercial@afriqueintelligence.org?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  out.className='out on';
+  out.innerHTML=`<b>${en?'Your request is ready.':'Votre demande est prête.'}</b> ${en?'Send it to':'Envoyez-la à'} <b>commercial@afriqueintelligence.org</b> :<pre>${esc(body)}</pre><div class="acts"><a class="btn" href="${esc(href)}">${en?'Open my e-mail app':'Ouvrir ma messagerie'}</a><button type="button" class="btn ghost" id="cp">${en?'Copy text':'Copier le texte'}</button></div>`;
+  $('#cp').onclick=async ev=>{try{await navigator.clipboard.writeText(subj+'\n\n'+body);ev.target.textContent=en?'Copied':'Copié'}catch(err){ev.target.textContent=en?'Select the text above':'Sélectionnez le texte ci-dessus'}};
+});
+}
+</script>
+</body>
+</html>
